@@ -1,1 +1,349 @@
-Welcome to the swpp2020-team5 wiki!
+All Tastes Matter
+
+1. Requirements And Specification
+
+- Project Abstract
+
+ There are millions of restaurants out there, giving a hard time for people to choose a place they would really enjoy their food. To help this out, there have been numerous restaurant rating web services online available for everyone. However, the taste of individuals varies a lot. Therefore the general ratings for restaurants are not always helpful. 
+ AllTastesMatter provides customers with their own personalized ratings of restaurants based on their own preference. With this service, we expect to resolve the problems such as credibility of general ratings and finally help customers effectively solve the everyday problem which is “What should I(or we) eat today?”. 
+
+- Customer
+
+ In general, everyone who is willing to find a good place to eat would be our customer. We expect customers would use our service as an individual or a group. As an individual, customers will get their own personalized ratings. And as a group, customers will get the ratings that reflect preference of every member of the group.
+
+
+- Competitive Landscape
+
+The exclusive main feature for our web service is providing a personalized rating for restaurants, for each individual customer.
+
+features\service	kakaomap	Naver	mangoplate	diningcode	Ours
+pop up keywords	X	X	X	O	O
+get reviews from many sites	O	O	X	O	O
+personalized ratings	X	X	X	X	O
+
+Kakaomap, Naver: These sites get reviews from many sites and show just average ratings of them. Also we cannot get any keywords of the restaurant in these sites.
+
+Mangoplate: This site gets and shows an average rating of the restaurant only based on reviews written in their platform. They induce people to write long reviews by giving monetary points or gifts to them. Maybe this is the idea that comes from incredibility and inconsistency of other platform reviews and cost of getting them, but this idea can be exploited by malicious users that write similar long reviews to different restaurants just for money or gift. Also this site does not provide keywords or personalized ratings.
+
+DiningCode: This site gets reviews from many sites and profess to be a big data search site. And they give keywords of the restaurant. But they don’t give personalized ratings so their average ratings don’t suit different people’s tastes.
+
+AllTastesMatter(Ours): Our site gives personalized ratings from people’s own preference vector and their reviews. And we also give keywords of the restaurant to get concrete information of its dishes. We get reviews and ratings from many other sites so like DiningCode, we will get meaningful information from them. Furthermore, we will get more accurate results by personalizing ratings.
+
+
+- User stories
+
+Feature 0-a.  User Sign Up
+
+As a customer
+I want to sign up and make a new account
+So that I could use this service
+
+Scenario
+
+1.	I want to sign up
+
+<acceptance test 1>
+At the ‘Sign-Up(1)’ screen
+WHEN the user gives an ID and PW following a certain format
+AND verifies the PW by entering the PW once more
+AND clicks the ‘Sign Up(회원가입)’ button
+THEN the ‘Sign-Up(2)’ screen opens
+
+<acceptance test 2>
+At the ‘Sign-Up(2)’ screen
+WHEN the user should see a list of foods
+THEN each food is depicted by an image and the name of the food
+AND the list of foods are predetermined, guaranteeing the (almost)fair distribution of keywords
+
+<acceptance test 3>
+Given the list of foods
+WHEN the user clicks all the foods preferred by him/her from the list
+THEN the clicked foods would be highlighted
+
+<acceptance test 4>
+Given the user clicked all the preferred foods from the list
+WHEN the user clicks the ‘Confirm(확인)’ button
+THEN the user is signed up, and the Main/Search screen opens
+
+Exceptions
+
+•	At the ‘Sign-Up(1)’ screen
+1. 	WHEN the user gives an ID/PW that doesn’t meet the format, or gives an ID that was already taken,
+THEN the page informs what input is invalid.
+2.   Given that user gives available ID and PW
+WHEN the verification PW does not match the given PW
+THEN the page informs the inconsistency of password inputs. 
+3.   WHEN the ‘Sign Up(회원가입)’ button is clicked with invalid inputs from above,
+THEN the page alerts an error informing the invalid inputs, and fails to sign up.
+
+•	At the ‘Sign-Up(2)’ screen
+1.	WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,
+THEN the page alerts the user to ensure whether the decision was made on the user’s own will.
+
+Feature 0-b. User Login
+
+As a customer
+I want to log in to my account
+So that I could have access to my personal data and settings.
+
+Scenario
+   
+1.	I want to log in
+
+<acceptance test 1>
+At the login screen
+WHEN the user types in the appropriate user ID and password
+AND the user clicks the ‘Login(로그인)’ button
+THEN the user could log in and access the ‘Main/Search’ screen
+
+<acceptance test 2>
+At the login screen
+WHEN the user has no accounts yet
+AND the user clicks the ‘Sign Up(회원가입)’ button
+THEN  the ‘Sign Up’ screen opens
+
+Exceptions
+
+1.  WHEN the user clicks the ‘Login(로그인)’ button with an input combination of invalid 	ID/PW,
+THEN the page alerts an error informing invalid inputs, and fails to log in.
+2.  WHEN the user clicks the ‘Login(로그인)’ button by leaving either one the ID/PW box empty
+THEN the page alerts an error, informing the lack of inputs, and fails to log in.
+
+Feature 1. Search restaurant by name / food name
+
+As a customer
+I want to search for specific restaurants
+So that I can look up the information of the restaurants I’m interested in
+
+Scenario
+
+1.	I got a restaurant recommendation from my best friend, and I want to know whether this restaurant fits into my preference or not.
+
+<acceptance test>
+At the Main/Search page.
+Given ‘Main/Search’ page is currently showing the ranked list of restaurants near the currently set location.
+WHEN the user searches the name of the recommended restaurant.
+THEN information and personalized rating for that restaurant appear at the top of the list.
+
+2.	 I want to eat Sandwich today. 
+
+<acceptance test>
+At the Main/Search page.
+Given ‘Main/Search’ page is currently showing the ranked list of restaurants near the  currently set location.
+WHEN the user searches ‘Sandwich’ in the search bar.
+THEN the list of the sandwich restaurants shows up, sorted by the personalized ratings.
+ 
+
+Exceptions
+
+1.	WHEN the user doesn’t give any input and clicks the ‘search’ button,
+THEN the current page doesn’t change at all.
+
+2.	WHEN the user searches a restaurant which is not in the currently set location,
+THEN the page shows the restaurant that has a similar name. 
+WHEN there is no such restaurant, 
+THEN the page shows  “There is no such restaurant near the currently set location.”
+
+Feature 2. Changing the location data
+
+As a customer
+I want to select a specific location to search
+So that I can find preferred restaurants in certain locations, other than my set location
+
+Scenario
+
+1.	User who lives in Gwanak wants to find a restaurant in Yeongdeungpo.
+
+<acceptance test>
+WHEN the user’s location is currently set as Gwanak
+AND the user clicks the 'location’ button
+AND the user enters Yeongdeungpo in the search box
+THEN the user sees the lists of locations related to Yeongdeungpo
+WHEN the user clicks ‘1. Yeongdeungpo’ button
+THEN the user returns to the ‘Main/Search’ page.
+AND the user gets the information of restaurants in Yeongdeungpo.
+
+Exceptions
+
+1.	WHEN the user searches places invalid places(e.g. not a real place, or somewhere outside South Korea), the user should get no results.
+2.	WHEN the user clicks search without any input, nothing should happen.
+
+
+Feature 3. Changing preference vector 
+
+As a customer
+I want to adjust my preference ratings by myself
+So that I could get personalized ratings that reflect the real-time changes in my preferences
+
+Scenario
+
+1.	My friend wants to search for a restaurant with my ID.
+
+<acceptance test>
+At the Main/Search page
+WHEN the user wants to temporarily change preference vector to eat specific food
+AND clicks ‘Temporarily Changing Preference’(임시취향바꾸기) button
+THEN ‘Changing Preference Vector’(취향벡터설정) pop-up opens 
+AND there are preference keywords and each preference keyword has own gage bar
+WHEN the user changes gage of which user wants to change preference
+AND clicks ‘Save’(저장) button
+THEN the changed preference vector temporarily saved 
+
+Exceptions
+
+1.	WHEN the user closes changing preference vector popup without clicking ‘Save’(저장) button. THEN nothing should happen.
+
+Feature 4. Filter restaurants by category
+
+As a customer 
+I want to filter the restaurants of a certain category(e.g. Korean, Japanese, Italian, etc.)
+So that I could choose only from restaurants of the category I’m interested in.
+	
+Scenario
+   
+1.	I don’t feel good, some nice Korean food would cheer me up.
+
+<acceptance test>
+WHEN the user is in the ‘Main/Search’ page.
+AND clicks ‘Food Type(음식 종류)’ button
+THEN ‘Food Type Selection(음식 종류 선택)’ pop-up opens
+WHEN the user clicks ‘Korean(한식)’ button
+THEN ‘Korean(한식)’ button becomes highlighted
+WHEN the user clicks ‘Save(저장)’ button
+THEN the user goes to the ‘Main/Search’ page.
+AND sees updated Korean restaurants rank
+
+2.	I feel like having some Chinese or Western dishes.
+	
+<acceptance test>
+WHEN the user is in the ‘Main/Search’ page.
+AND clicks ‘Food Type(음식 종류)’ button
+THEN ‘Food Type Selection(음식 종류 선택)’ pop-up opens
+WHEN the user clicks ‘Chinese(중식)’ button
+THEN ‘Chinese(중식)’ button becomes highlighted
+WHEN the user clicks ‘Western(양식)’ button
+THEN ‘Western(양식)’ button becomes highlighted
+WHEN the user clicks ‘Save(저장)’ button
+THEN goes to the ‘Main/Search’ page.
+AND sees updated Chinese or Western restaurants rank
+
+Exceptions
+
+1.	WHEN the user miss-clicks a button and the button becomes highlighted
+THEN after user clicks the button one more, the button becomes unhighlighted
+
+
+Feature 5. Logout
+
+As a customer
+I want to log out from this website.
+So that I could finish using this service.
+
+Scenario
+
+1.	User manually changed the preference vector while using service today, and now wants to finish using this service.
+
+<acceptance test>
+At any pages except Login page
+WHEN the user clicks ‘Logout(로그아웃)’ button
+THEN saving preference vector permanently popup opens
+AND there are yes button and no button
+AND if the user clicks yes button then temporarily changed preference vector is saved permanently
+AND if the user clicks no button then temporarily changed preference vector is not saved permanently
+AND after clicking yes or no button, it returns to the ‘Login’ page.
+
+2.	User didn’t change the preference vector while using service today, and now wants to finish using this service.
+
+<acceptance test>
+At any pages except Login page
+WHEN the user clicks ‘Logout(로그아웃)’ button
+THEN it returns to the ‘Login’ page
+
+
+Feature 6. Rate restaurants
+
+As a customer
+I want to rate restaurants depending on my experience
+So that I could update my preference vector based on my own ratings
+
+Scenario
+
+1.	I went to one restaurant and the food suited my palate. So I want to 
+give high ratings for the restaurant and update my preference vector
+
+<acceptance test>
+WHEN the user is in detail page of the restaurant
+THEN sees 5 white stars on the right of ‘rate(평가하기)’ 
+WHEN the user moves mouse so it hovers on the 5th star
+THEN sees 5 yellow stars on the right of ‘rate(평가하기)’ 
+WHEN the user clicks the 5th star
+THEN gets alert window(평가 완료!)
+AND gets new preference vector updated on the rating
+
+2.	I went to another restaurant but the food didn’t suit my palate. So I want to 
+give low ratings for the restaurant and update my preference vector
+
+<acceptance test>
+WHEN the user is in Detail page of the restaurant
+THEN sees 5 white stars on the right of ‘rate(평가하기)’ 
+WHEN the user moves mouse so it hovers on the 2nd star
+THEN sees left 2 yellow stars and right 3 white stars on the right of ‘rate(평가하기)’ 
+WHEN the user clicks the 2nd star
+THEN the user gets alert window(평가 완료)
+AND gets new preference vector updated on the rating
+
+Feature 7. See restaurant information
+
+As a customer
+I want to see restaurant information
+So that I could get information about restaurant and decide whether to go
+
+Scenario 
+
+1.	I want to see a specific restaurant’s ratings and review lists
+
+<acceptance test 1>
+WHEN the user clicks specific restaurant tab in Main/Search page
+THEN detail page of the restaurant opens 
+AND there is restaurant’s representative food picture at the top
+AND there is ‘Back’(뒤로가기) button at top right corner
+AND there is restaurant’s name next to the picture
+AND there is restaurant’s rate below the restaurant’s name
+AND there is restaurant’s ‘More Detail’(상세정보) button
+AND there is ‘Rating’(평가하기) button below the restaurant’s rate
+AND there are keywords with different size that depends on frequency of each keyword 
+AND there are reviews in the latest order from various sites
+
+2.	I want to see restaurant’s location and opening hours
+
+<acceptance test 2>
+At the detail page of the restaurant
+WHEN the user hovers mouse cursor on the ‘More Detail’(상세정보) button
+THEN ‘More Detail’(상세정보) pop-up opens
+AND there are restaurant’s opening hours and location
+WHEN the user moves mouse cursor to other location 
+THEN ‘More Detail’(상세정보) popup disappears
+
+3.	I want to see detailed reviews about the restaurant
+
+<acceptance test 3>
+At the detail page of the restaurant
+WHEN the user clicks the specific review in review lists
+THEN new window opens
+AND there is the review 
+
+4.	I want to go back to the Main/Search page
+
+<acceptance test 4>
+At the detail page of the restaurant
+WHEN the user clicks ‘Back’(뒤로가기) button
+THEN Main/Search page opens
+ 
+
+- Iteration Plan
+
+ We will implement the main/search page and detail page at sprint 2 with best priority. Therefore, features related to these pages such as feature 1, 2, 3, 4 and 7 will be implemented at the next sprint.
+ For further sprints, we will add additional features to expand user stories like:
+
+•	User wants to snapshot the current preference vector because the current preference vector is giving a precise customized rating.
+
