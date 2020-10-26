@@ -1,18 +1,20 @@
-All Tastes Matter
-Requirements and Specification Document
+# AllTastesMatter - Requirements and Specification Document
+
+## Document Revision History
+
 10/17/2020, version 1.0
 
-- Project Abstract
+## Project Abstract
 
  There are millions of restaurants out there, giving a hard time for people to choose a place they would really enjoy their food. To help this out, there have been numerous restaurant rating web services online available for everyone. However, the taste of individuals varies a lot. Therefore the general ratings for restaurants are not always helpful. 
  AllTastesMatter provides customers with their own personalized ratings of restaurants based on their own preference. With this service, we expect to resolve the problems such as credibility of general ratings and finally help customers effectively solve the everyday problem which is “What should I(or we) eat today?”. 
 
-- Customer
+## Customer
 
  In general, everyone who is willing to find a good place to eat would be our customer. We expect customers would use our service as an individual or a group. As an individual, customers will get their own personalized ratings. And as a group, customers will get the ratings that reflect preference of every member of the group.
 
 
-- Competitive Landscape
+## Competitive Landscape
 
 The exclusive main feature for our web service is providing a personalized rating for restaurants, for each individual customer.
 
@@ -30,7 +32,7 @@ DiningCode: This site gets reviews from many sites and profess to be a big data 
 AllTastesMatter(Ours): Our site gives personalized ratings from people’s own preference vector and their reviews. And we also give keywords of the restaurant to get concrete information of its dishes. We get reviews and ratings from many other sites so like DiningCode, we will get meaningful information from them. Furthermore, we will get more accurate results by personalizing ratings.
 
 
-- User stories
+## User stories
 
 Feature 0-a.  User Sign Up
 
@@ -340,7 +342,7 @@ WHEN the user clicks ‘Back’(뒤로가기) button
 THEN Main/Search page opens
  
 
-- Iteration Plan
+## Iteration Plan
 
  We will implement the main/search page and detail page at sprint 2 with best priority. Therefore, features related to these pages such as feature 1, 2, 3, 4 and 7 will be implemented at the next sprint.
  For further sprints, we will add additional features to expand user stories like:
