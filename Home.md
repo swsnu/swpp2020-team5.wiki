@@ -1,6 +1,6 @@
 All Tastes Matter
-
-1. Requirements And Specification
+Requirements and Specification Document
+10/17/2020, version 1.0
 
 - Project Abstract
 
