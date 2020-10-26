@@ -19,22 +19,26 @@
 The exclusive main feature for our web service is providing a personalized rating for restaurants, for each individual customer.
 
 features\service	kakaomap	Naver	mangoplate	diningcode	Ours
+
 pop up keywords	X	X	X	O	O
+
 get reviews from many sites	O	O	X	O	O
+
 personalized ratings	X	X	X	X	O
 
-Kakaomap, Naver: These sites get reviews from many sites and show just average ratings of them. Also we cannot get any keywords of the restaurant in these sites.
+* Kakaomap, Naver: These sites get reviews from many sites and show just average ratings of them. Also we cannot get any keywords of the restaurant in these sites.
 
-Mangoplate: This site gets and shows an average rating of the restaurant only based on reviews written in their platform. They induce people to write long reviews by giving monetary points or gifts to them. Maybe this is the idea that comes from incredibility and inconsistency of other platform reviews and cost of getting them, but this idea can be exploited by malicious users that write similar long reviews to different restaurants just for money or gift. Also this site does not provide keywords or personalized ratings.
+* Mangoplate: This site gets and shows an average rating of the restaurant only based on reviews written in their platform. They induce people to write long reviews by giving monetary points or gifts to them. Maybe this is the idea that comes from incredibility and inconsistency of other platform reviews and cost of getting them, but this idea can be exploited by malicious users that write similar long reviews to different restaurants just for money or gift. Also this site does not provide keywords or personalized ratings.
 
-DiningCode: This site gets reviews from many sites and profess to be a big data search site. And they give keywords of the restaurant. But they don’t give personalized ratings so their average ratings don’t suit different people’s tastes.
+* DiningCode: This site gets reviews from many sites and profess to be a big data search site. And they give keywords of the restaurant. But they don’t give personalized ratings so their average ratings don’t suit different people’s tastes.
 
-AllTastesMatter(Ours): Our site gives personalized ratings from people’s own preference vector and their reviews. And we also give keywords of the restaurant to get concrete information of its dishes. We get reviews and ratings from many other sites so like DiningCode, we will get meaningful information from them. Furthermore, we will get more accurate results by personalizing ratings.
+* AllTastesMatter(Ours): Our site gives personalized ratings from people’s own preference vector and their reviews. And we also give keywords of the restaurant to get concrete information of its dishes. We get reviews and ratings from many other sites so like DiningCode, we will get meaningful information from them. Furthermore, we will get more accurate results by personalizing ratings.
 
 
 ## User stories
 
-Feature 0-a.  User Sign Up
+
+* Feature 0-a.  User Sign Up
 
 As a customer
 I want to sign up and make a new account
@@ -82,7 +86,7 @@ THEN the page alerts an error informing the invalid inputs, and fails to sign up
 1.	WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,
 THEN the page alerts the user to ensure whether the decision was made on the user’s own will.
 
-Feature 0-b. User Login
+* Feature 0-b. User Login
 
 As a customer
 I want to log in to my account
@@ -111,7 +115,7 @@ THEN the page alerts an error informing invalid inputs, and fails to log in.
 2.  WHEN the user clicks the ‘Login(로그인)’ button by leaving either one the ID/PW box empty
 THEN the page alerts an error, informing the lack of inputs, and fails to log in.
 
-Feature 1. Search restaurant by name / food name
+* Feature 1. Search restaurant by name / food name
 
 As a customer
 I want to search for specific restaurants
@@ -171,7 +175,7 @@ Exceptions
 2.	WHEN the user clicks search without any input, nothing should happen.
 
 
-Feature 3. Changing preference vector 
+* Feature 3. Changing preference vector 
 
 As a customer
 I want to adjust my preference ratings by myself
@@ -195,7 +199,7 @@ Exceptions
 
 1.	WHEN the user closes changing preference vector popup without clicking ‘Save’(저장) button. THEN nothing should happen.
 
-Feature 4. Filter restaurants by category
+* Feature 4. Filter restaurants by category
 
 As a customer 
 I want to filter the restaurants of a certain category(e.g. Korean, Japanese, Italian, etc.)
@@ -235,7 +239,7 @@ Exceptions
 THEN after user clicks the button one more, the button becomes unhighlighted
 
 
-Feature 5. Logout
+* Feature 5. Logout
 
 As a customer
 I want to log out from this website.
@@ -262,7 +266,7 @@ WHEN the user clicks ‘Logout(로그아웃)’ button
 THEN it returns to the ‘Login’ page
 
 
-Feature 6. Rate restaurants
+* Feature 6. Rate restaurants
 
 As a customer
 I want to rate restaurants depending on my experience
@@ -294,9 +298,9 @@ WHEN the user clicks the 2nd star
 THEN the user gets alert window(평가 완료)
 AND gets new preference vector updated on the rating
 
-Feature 7. See restaurant information
+* Feature 7. See restaurant information
 
-As a customer
+> As a customer
 I want to see restaurant information
 So that I could get information about restaurant and decide whether to go
 
