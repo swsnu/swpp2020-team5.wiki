@@ -44,47 +44,48 @@ As a customer
 I want to sign up and make a new account
 So that I could use this service
 
-Scenario
+### Scenario
 
 1.	I want to sign up
 
-<acceptance test 1>
-At the ‘Sign-Up(1)’ screen
-WHEN the user gives an ID and PW following a certain format
-AND verifies the PW by entering the PW once more
-AND clicks the ‘Sign Up(회원가입)’ button
-THEN the ‘Sign-Up(2)’ screen opens
+* <acceptance test 1>  
+> At the ‘Sign-Up(1)’ screen  
+WHEN the user gives an ID and PW following a certain format  
+AND verifies the PW by entering the PW once more  
+AND clicks the ‘Sign Up(회원가입)’ button  
+THEN the ‘Sign-Up(2)’ screen opens  
 
-<acceptance test 2>
-At the ‘Sign-Up(2)’ screen
-WHEN the user should see a list of foods
-THEN each food is depicted by an image and the name of the food
-AND the list of foods are predetermined, guaranteeing the (almost)fair distribution of keywords
 
-<acceptance test 3>
-Given the list of foods
-WHEN the user clicks all the foods preferred by him/her from the list
-THEN the clicked foods would be highlighted
+* <acceptance test 2>
+> At the ‘Sign-Up(2)’ screen  
+WHEN the user should see a list of foods  
+THEN each food is depicted by an image and the name of the food  
+AND the list of foods are predetermined, guaranteeing the (almost)fair distribution of keywords  
 
-<acceptance test 4>
-Given the user clicked all the preferred foods from the list
-WHEN the user clicks the ‘Confirm(확인)’ button
-THEN the user is signed up, and the Main/Search screen opens
+* <acceptance test 3>
+> Given the list of foods  
+WHEN the user clicks all the foods preferred by him/her from the list  
+THEN the clicked foods would be highlighted  
 
-Exceptions
+* <acceptance test 4>
+> Given the user clicked all the preferred foods from the list  
+WHEN the user clicks the ‘Confirm(확인)’ button  
+THEN the user is signed up, and the Main/Search screen opens  
 
-•	At the ‘Sign-Up(1)’ screen
-1. 	WHEN the user gives an ID/PW that doesn’t meet the format, or gives an ID that was already taken,
-THEN the page informs what input is invalid.
-2.   Given that user gives available ID and PW
-WHEN the verification PW does not match the given PW
-THEN the page informs the inconsistency of password inputs. 
-3.   WHEN the ‘Sign Up(회원가입)’ button is clicked with invalid inputs from above,
-THEN the page alerts an error informing the invalid inputs, and fails to sign up.
+### Exceptions
 
-•	At the ‘Sign-Up(2)’ screen
-1.	WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,
-THEN the page alerts the user to ensure whether the decision was made on the user’s own will.
+> At the ‘Sign-Up(1)’ screen  
+WHEN the user gives an ID/PW that doesn’t meet the format, or gives an ID that was already taken,  
+THEN the page informs what input is invalid.  
+Given that user gives available ID and PW  
+WHEN the verification PW does not match the given PW  
+THEN the page informs the inconsistency of password inputs.   
+WHEN the ‘Sign Up(회원가입)’ button is clicked with invalid inputs from above,  
+THEN the page alerts an error informing the invalid inputs, and fails to sign up.  
+
+> At the ‘Sign-Up(2)’ screen  
+WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,  
+THEN the page alerts the user to ensure whether the decision was made on the user’s own will.  
 
 * Feature 0-b. User Login
 
