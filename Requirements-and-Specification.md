@@ -46,9 +46,9 @@ personalized ratings	X	X	X	X	O
 
 ### Feature 0-a.  User Sign Up
 
-**As a customer**  
-**I want to sign up and make a new account**  
-**So that I could use this service**  
+*As a customer*  
+*I want to sign up and make a new account*  
+*So that I could use this service*  
 
 #### Scenario
 
@@ -96,9 +96,9 @@ THEN the page alerts the user to ensure whether the decision was made on the use
 
 ### Feature 0-b. User Login
 
-**As a customer**  
-**I want to log in to my account**  
-**So that I could have access to my personal data and settings.**  
+*As a customer*  
+*I want to log in to my account*  
+*So that I could have access to my personal data and settings.*  
 
 #### Scenario
    
