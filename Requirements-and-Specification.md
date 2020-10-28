@@ -99,28 +99,31 @@ THEN the page alerts the user to ensure whether the decision was made on the use
 
 #### Scenario
    
+
+* <acceptance test 1>  
 I want to log in
+> At the login screen  
+WHEN the user types in the appropriate user ID and password  
+AND the user clicks the ‘Login(로그인)’ button  
+THEN the user could log in and access the ‘Main/Search’ screen  
 
-<acceptance test 1>
-At the login screen
-WHEN the user types in the appropriate user ID and password
-AND the user clicks the ‘Login(로그인)’ button
-THEN the user could log in and access the ‘Main/Search’ screen
+* <acceptance test 2>
+> At the login screen  
+WHEN the user has no accounts yet  
+AND the user clicks the ‘Sign Up(회원가입)’ button  
+THEN  the ‘Sign Up’ screen opens  
 
-<acceptance test 2>
-At the login screen
-WHEN the user has no accounts yet
-AND the user clicks the ‘Sign Up(회원가입)’ button
-THEN  the ‘Sign Up’ screen opens
+#### Exceptions
 
-Exceptions
-
-1.  WHEN the user clicks the ‘Login(로그인)’ button with an input combination of invalid 	ID/PW,
+* <acceptance test 3>
+> WHEN the user clicks the ‘Login(로그인)’ button with an input combination of invalid 	ID/PW,  
 THEN the page alerts an error informing invalid inputs, and fails to log in.
-2.  WHEN the user clicks the ‘Login(로그인)’ button by leaving either one the ID/PW box empty
+
+* <acceptance test 4>
+> WHEN the user clicks the ‘Login(로그인)’ button by leaving either one the ID/PW box empty  
 THEN the page alerts an error, informing the lack of inputs, and fails to log in.
 
-* Feature 1. Search restaurant by name / food name
+### Feature 1. Search restaurant by name / food name
 
 As a customer
 I want to search for specific restaurants
