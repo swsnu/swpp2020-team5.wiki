@@ -75,6 +75,7 @@ THEN the user is signed up, and the Main/Search screen opens
 
 ### Exceptions
 
+* <acceptance test 5>
 > At the ‘Sign-Up(1)’ screen  
 WHEN the user gives an ID/PW that doesn’t meet the format, or gives an ID that was already taken,  
 THEN the page informs what input is invalid.  
@@ -84,6 +85,7 @@ THEN the page informs the inconsistency of password inputs.
 WHEN the ‘Sign Up(회원가입)’ button is clicked with invalid inputs from above,  
 THEN the page alerts an error informing the invalid inputs, and fails to sign up.  
 
+* <acceptance test 6>
 > At the ‘Sign-Up(2)’ screen  
 WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,  
 THEN the page alerts the user to ensure whether the decision was made on the user’s own will.  
