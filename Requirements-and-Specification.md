@@ -134,8 +134,6 @@ THEN the page alerts an error, informing the lack of inputs, and fails to log in
 
 #### Scenario
 
-
-
 * <acceptance test 1>  
 I got a restaurant recommendation from my best friend, and I want to know whether this restaurant fits into my preference or not.
 
@@ -157,11 +155,11 @@ THEN the list of the sandwich restaurants shows up, sorted by the personalized r
 #### Exceptions
 
 * <acceptance test 3>  
-WHEN the user doesn’t give any input and clicks the ‘search’ button,  
+> WHEN the user doesn’t give any input and clicks the ‘search’ button,  
 THEN the current page doesn’t change at all.
 
 * <acceptance test 4>  
-WHEN the user searches a restaurant which is not in the currently set location,  
+> WHEN the user searches a restaurant which is not in the currently set location,  
 THEN the page shows the restaurant that has a similar name.   
 WHEN there is no such restaurant,   
 THEN the page shows  “There is no such restaurant near the currently set location.”  
@@ -263,7 +261,7 @@ AND sees updated Chinese or Western restaurants rank
 #### Exceptions
 
 * <acceptance test 3>  
-WHEN the user miss-clicks a button and the button becomes highlighted  
+> WHEN the user miss-clicks a button and the button becomes highlighted  
 THEN after user clicks the button one more, the button becomes unhighlighted
 
 
@@ -274,8 +272,6 @@ THEN after user clicks the button one more, the button becomes unhighlighted
 *So that I could finish using this service.*  
 
 #### Scenario
-
-
 
 * <acceptance test 1>  
 User manually changed the preference vector while using service today, and now wants to finish using this service.
