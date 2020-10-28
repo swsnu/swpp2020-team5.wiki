@@ -40,17 +40,16 @@ personalized ratings	X	X	X	X	O
 ## User stories
 
 
-* Feature 0-a.  User Sign Up
+### Feature 0-a.  User Sign Up
 
-As a customer
-I want to sign up and make a new account
-So that I could use this service
+**As a customer**  
+**I want to sign up and make a new account**  
+**So that I could use this service**  
 
-### Scenario
-
-1.	I want to sign up
+#### Scenario
 
 * <acceptance test 1>  
+I want to sign up
 > At the ‘Sign-Up(1)’ screen  
 WHEN the user gives an ID and PW following a certain format  
 AND verifies the PW by entering the PW once more  
@@ -74,7 +73,7 @@ THEN the clicked foods would be highlighted
 WHEN the user clicks the ‘Confirm(확인)’ button  
 THEN the user is signed up, and the Main/Search screen opens  
 
-### Exceptions
+#### Exceptions
 
 * <acceptance test 5>
 > At the ‘Sign-Up(1)’ screen  
@@ -91,15 +90,15 @@ THEN the page alerts an error informing the invalid inputs, and fails to sign up
 WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,  
 THEN the page alerts the user to ensure whether the decision was made on the user’s own will.  
 
-* Feature 0-b. User Login
+### Feature 0-b. User Login
 
-As a customer
-I want to log in to my account
-So that I could have access to my personal data and settings.
+**As a customer**  
+**I want to log in to my account**  
+**So that I could have access to my personal data and settings.**  
 
-Scenario
+#### Scenario
    
-1.	I want to log in
+I want to log in
 
 <acceptance test 1>
 At the login screen
