@@ -144,8 +144,9 @@ I got a restaurant recommendation from my best friend, and I want to know whethe
 
 > At the Main/Search page.  
 Given ‘Main/Search’ page is currently showing the ranked list of restaurants near  the currently set location.  
-WHEN the user searches the name of the recommended restaurant.  
-THEN information and personalized rating for that restaurant appear at the top of the list.  
+THEN the user sees the search bar on top of the sidebar.  
+WHEN the user types the name of the recommended restaurant in the search bar and clicks the 'search'(검색) button    
+THEN information and personalized rating for that restaurant appear at the top of the list  
 
  
 * <acceptance test 2>  
@@ -153,14 +154,15 @@ I want to eat Sandwich today.
 
 > At the Main/Search page.  
 Given ‘Main/Search’ page is currently showing the ranked list of restaurants near the  currently set location.  
-WHEN the user searches ‘Sandwich’ in the search bar.  
+THEN the user sees the search bar on top of the sidebar.  
+WHEN the user types ‘Sandwich’ in the search bar and clicks the 'search'(검색) button    
 THEN the list of the sandwich restaurants shows up, sorted by the personalized ratings.  
  
 
 #### Exceptions
 
 * <acceptance test 3>  
-> WHEN the user doesn’t give any input and clicks the ‘search’ button,  
+> WHEN the user doesn’t give any input and clicks the ‘search’(검색) button,  
 THEN the current page doesn’t change at all.
 
 * <acceptance test 4>  
@@ -183,13 +185,13 @@ User who lives in Gwanak wants to find a restaurant in Yeongdeungpo.
 
 > WHEN the user’s location is currently set as Gwanak  
 AND current main page shows the ranked list of restaurants in Gwanak  
-AND the user sees the sidebar which has three button which are 'myinfo', 'location', 'preference'  
-AND the sidebar shows myinfo feature as a default  
-WHEN the user clicks the 'location’ button in the sidebar  
+AND the user sees the sidebar which has three button which are 'myinfo(내정보)', 'location(위치설정)', 'preference(취향설정)'  
+AND the sidebar shows myinfo tab as a default  
+WHEN the user clicks the location(위치설정) button in the sidebar  
 AND the user sees the location search bar  
 AND the user enters Yeongdeungpo in the search bar  
 THEN the user sees the lists of locations related to Yeongdeungpo  
-WHEN the user clicks ‘1. Yeongdeungpo’ button and clicks the 'location-confirm' button  
+WHEN the user clicks ‘1. Yeongdeungpo’ button and clicks the 'location-confirm'(확인) button  
 THEN the location tab is closed and myinfo tab is open  
 AND the user now can see the ranked list of restaurants in Yeongdeungpo  
 
