@@ -322,7 +322,8 @@ give high ratings for the restaurant and update my preference vector
 THEN sees 5 white stars on the right of ‘rate(평가하기)’  
 WHEN the user moves mouse so it hovers on the 5th star  
 THEN sees 5 yellow stars on the right of ‘rate(평가하기)’  
-WHEN the user clicks the 5th star  
+WHEN the user clicks the 5th star
+AND the user writes review on the 'review' text area, if the user wants to leave a review  
 THEN gets alert window(평가 완료!)  
 AND gets new preference vector updated on the rating  
 
@@ -334,7 +335,8 @@ give low ratings for the restaurant and update my preference vector
 THEN sees 5 white stars on the right of ‘rate(평가하기)’  
 WHEN the user moves mouse so it hovers on the 2nd star  
 THEN sees left 2 yellow stars and right 3 white stars on the right of ‘rate(평가하기)’  
-WHEN the user clicks the 2nd star  
+THEN the user clicks the 2nd star
+AND the user writes review on the 'review' text area, if the user wants to leave a review  
 THEN the user gets alert window(평가 완료)  
 AND gets new preference vector updated on the rating  
 
@@ -343,7 +345,7 @@ AND gets new preference vector updated on the rating
 *As a customer*  
 *I want to see restaurant information*  
 *So that I could get information about restaurant and decide whether to go*  
-*I want to leave a review and rating about selected restaurant
+
 #### Scenario 
 
 * <acceptance test 1>  
@@ -357,20 +359,12 @@ AND there is restaurant’s rate below the restaurant’s name
 AND there is restaurant’s menu, opening hours and location.
 AND there is ‘Rating’(평가하기) stars below the restaurant’s rate
 AND there is 'review'(리뷰) text area, below the restaurant's 'Rating' stars
+AND there is 'confirm'(확인) button, below the 'review' text area
 AND there are keywords with different size that depends on frequency of each keyword  
 AND there are reviews in the latest order from various sites  
 
+
 * <acceptance test 2>  
-I want to see restaurant’s location and opening hours
-
-> At the detail page of the restaurant  
-WHEN the user hovers mouse cursor on the ‘More Detail’(상세정보) button  
-THEN ‘More Detail’(상세정보) pop-up opens  
-AND there are restaurant’s opening hours and location  
-WHEN the user moves mouse cursor to other location  
-THEN ‘More Detail’(상세정보) popup disappears  
-
-* <acceptance test 3>  
 I want to see detailed reviews about the restaurant
 
 > At the detail page of the restaurant  
@@ -378,13 +372,6 @@ WHEN the user clicks the specific review in review lists
 THEN new window opens  
 AND there is the review  
 
-* <acceptance test 4>  
-I want to go back to the Main/Search page
-
-> At the detail page of the restaurant  
-WHEN the user clicks ‘Back’(뒤로가기) button  
-THEN Main/Search page opens  
- 
 
 ## Iteration Plan
 
