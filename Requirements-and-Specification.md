@@ -59,33 +59,26 @@ personalized ratings	X	X	X	X	O
 #### Scenario
 
 * <acceptance test 1>  
-I want to sign up
+I want to sign up  
+
 > At the ‘Sign-Up(1)’ screen  
 WHEN the user gives an ID and PW following a certain format  
 AND verifies the PW by entering the PW once more  
 AND clicks the ‘Sign Up(회원가입)’ button  
 THEN the ‘Sign-Up(2)’ screen opens  
 
-
-* <acceptance test 2>
 > At the ‘Sign-Up(2)’ screen  
-WHEN the user should see a list of foods  
-THEN each food is depicted by an image and the name of the food  
-AND the list of foods are predetermined, guaranteeing the (almost)fair distribution of keywords  
-
-* <acceptance test 3>
-> Given the list of foods  
+THEN the user should see a list of foods  
+AND each food is depicted by an image and the name of the food  
+AND the list of foods are predetermined, guaranteeing the (almost)fair distribution of keywords   
 WHEN the user clicks all the foods preferred by him/her from the list  
 THEN the clicked foods would be highlighted  
-
-* <acceptance test 4>
-> Given the user clicked all the preferred foods from the list  
 WHEN the user clicks the ‘Confirm(확인)’ button  
 THEN the user is signed up, and the Main/Search screen opens  
 
 #### Exceptions
 
-* <acceptance test 5>
+* <acceptance test 2>
 > At the ‘Sign-Up(1)’ screen  
 WHEN the user gives an ID/PW that doesn’t meet the format, or gives an ID that was already taken,  
 THEN the page informs what input is invalid.  
@@ -95,7 +88,7 @@ THEN the page informs the inconsistency of password inputs.
 WHEN the ‘Sign Up(회원가입)’ button is clicked with invalid inputs from above,  
 THEN the page alerts an error informing the invalid inputs, and fails to sign up.  
 
-* <acceptance test 6>
+* <acceptance test 3>
 > At the ‘Sign-Up(2)’ screen  
 WHEN the user selects nothing from list and clicks the ‘Confirm(확인)’ button,  
 THEN the page alerts the user to ensure whether the decision was made on the user’s own will.  
@@ -116,12 +109,6 @@ I want to log in
 WHEN the user types in the appropriate user ID and password  
 AND the user clicks the ‘Login(로그인)’ button  
 THEN the user could log in and access the ‘Main/Search’ screen  
-
-* <acceptance test 2>
-> At the login screen  
-WHEN the user has no accounts yet  
-AND the user clicks the ‘Sign Up(회원가입)’ button  
-THEN  the ‘Sign Up’ screen opens  
 
 #### Exceptions
 
@@ -187,7 +174,7 @@ User who lives in Gwanak wants to find a restaurant in Yeongdeungpo.
 
 > WHEN the user’s location is currently set as Gwanak  
 AND current main page shows the ranked list of restaurants in Gwanak  
-AND the user sees the sidebar which has three button which are 'myinfo(내정보)', 'location(위치설정)', 'preference(취향설정)'  
+AND the user sees the sidebar which has four button which are 'myinfo(내정보)', 'location(위치설정)', 'preference(취향설정)', 'food type(음식종류)'  
 AND the sidebar shows myinfo tab as a default  
 WHEN the user clicks the location(위치설정) button in the sidebar  
 AND the user sees the location search bar  
@@ -251,33 +238,39 @@ THEN nothing should happen.
 I don’t feel good, some nice Korean food would cheer me up.
 
 > WHEN the user is in the ‘Main/Search’ page.  
-AND clicks ‘Food Type(음식 종류)’ button  
-THEN ‘Food Type Selection(음식 종류 선택)’ pop-up opens  
+THEN the user sees the 'Food Type(음식 종류)' button on the side bar  
+AND the side bar is showing myinfo(내정보) tab as a default  
+WHEN the user clicks ‘Food Type(음식 종류)’ button  
+THEN myinfo tab is closed and 'Food Type(음식 종류)' tab is open  
+THEN user sees various kind of food type button  
 WHEN the user clicks ‘Korean(한식)’ button  
 THEN ‘Korean(한식)’ button becomes highlighted  
 WHEN the user clicks ‘Save(저장)’ button  
-THEN the user goes to the ‘Main/Search’ page.  
-AND sees updated Korean restaurants rank  
+THEN 'Food type(음식 종류)' tab is closed and myinfo(내정보) tab is open.  
+AND the user sees updated Korean restaurants rank  
 	
 * <acceptance test 2>  
 I feel like having some Chinese or Western dishes.
 
 > WHEN the user is in the ‘Main/Search’ page.  
-AND clicks ‘Food Type(음식 종류)’ button  
-THEN ‘Food Type Selection(음식 종류 선택)’ pop-up opens  
+THEN the user sees the 'Food Type(음식 종류)' button on the side bar  
+AND the side bar is showing myinfo(내정보) tab as a default  
+WHEN the user clicks ‘Food Type(음식 종류)’ button  
+THEN myinfo tab is closed and 'Food Type(음식 종류)' tab is open  
+THEN the user sees various kind of food type button    
 WHEN the user clicks ‘Chinese(중식)’ button  
 THEN ‘Chinese(중식)’ button becomes highlighted  
 WHEN the user clicks ‘Western(양식)’ button  
 THEN ‘Western(양식)’ button becomes highlighted  
 WHEN the user clicks ‘Save(저장)’ button  
-THEN goes to the ‘Main/Search’ page.  
-AND sees updated Chinese or Western restaurants rank  
+THEN 'Food type(음식 종류)' tab is closed and myinfo(내정보) tab is open.  
+AND the user sees updated Chinese or Western restaurants rank  
 
 #### Exceptions
 
 * <acceptance test 3>  
 > WHEN the user miss-clicks a button and the button becomes highlighted  
-THEN after user clicks the button one more, the button becomes unhighlighted
+THEN after the user clicks the button one more, the button becomes unhighlighted
 
 
 ### Feature 5. Logout
