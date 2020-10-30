@@ -334,20 +334,20 @@ AND gets new preference vector updated on the rating
 *As a customer*  
 *I want to see restaurant information*  
 *So that I could get information about restaurant and decide whether to go*  
-
+*I want to leave a review and rating about selected restaurant
 #### Scenario 
 
 * <acceptance test 1>  
 I want to see a specific restaurant’s ratings and review lists
 
-> WHEN the user clicks specific restaurant tab in Main/Search page  
+> WHEN the user clicks specific restaurant image or title in Main/Search page  
 THEN detail page of the restaurant opens  
 AND there is restaurant’s representative food picture at the top  
-AND there is ‘Back’(뒤로가기) button at top right corner  
 AND there is restaurant’s name next to the picture  
 AND there is restaurant’s rate below the restaurant’s name  
-AND there is restaurant’s ‘More Detail’(상세정보) button  
-AND there is ‘Rating’(평가하기) button below the restaurant’s rate  
+AND there is restaurant’s menu, opening hours and location.
+AND there is ‘Rating’(평가하기) stars below the restaurant’s rate
+AND there is 'review'(리뷰) text area, below the restaurant's 'Rating' stars
 AND there are keywords with different size that depends on frequency of each keyword  
 AND there are reviews in the latest order from various sites  
 
