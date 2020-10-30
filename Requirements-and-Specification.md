@@ -211,20 +211,22 @@ THEN nothing should happen.
 * <acceptance test 1>  
 My friend wants to search for a restaurant with my ID.
 
-> At the Main/Search page  
+> At the Sidebar's Preference tab
 WHEN the user wants to temporarily change preference vector to eat specific food  
-AND clicks ‘Temporarily Changing Preference’(임시취향바꾸기) button  
-THEN ‘Changing Preference Vector’(취향벡터설정) pop-up opens  
+AND clicks 'Preference'(취향설정) tab button
+THEN ‘Changing Preference’(취향설정)tab opens  
 AND there are preference keywords and each preference keyword has own gage bar  
 WHEN the user changes gage of which user wants to change preference  
 AND clicks ‘Save’(저장) button  
-THEN the changed preference vector temporarily saved  
+THEN the changed preference vector temporarily saved
+AND Sidebar goes to MyInfo tab  
 
 #### Exceptions
 
 * <acceptance test 2>  
-> WHEN the user closes changing preference vector popup without clicking ‘Save’(저장) button. 
+> WHEN the user clicks other tab button without clicking ‘Save’(저장) button. 
 THEN nothing should happen.
+
 
 ### Feature 4. Filter restaurants by category
 
