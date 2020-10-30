@@ -181,12 +181,16 @@ THEN the page shows  “There is no such restaurant near the currently set locat
 User who lives in Gwanak wants to find a restaurant in Yeongdeungpo.
 
 > WHEN the user’s location is currently set as Gwanak  
-AND the user clicks the 'location’ button  
-AND the user enters Yeongdeungpo in the search box  
+AND current main page shows the ranked list of restaurants in Gwanak  
+AND the user sees the sidebar which has three button which are 'myinfo', 'location', 'preference'  
+AND the sidebar shows myinfo feature as a default  
+WHEN the user clicks the 'location’ button in the sidebar  
+AND the user sees the location search bar  
+AND the user enters Yeongdeungpo in the search bar  
 THEN the user sees the lists of locations related to Yeongdeungpo  
-WHEN the user clicks ‘1. Yeongdeungpo’ button  
-THEN the user returns to the ‘Main/Search’ page.  
-AND the user gets the information of restaurants in Yeongdeungpo.  
+WHEN the user clicks ‘1. Yeongdeungpo’ button and clicks the 'location-confirm' button  
+THEN the location tab is closed and myinfo tab is open  
+AND the user now can see the ranked list of restaurants in Yeongdeungpo  
 
 #### Exceptions
 
