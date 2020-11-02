@@ -1,5 +1,6 @@
   Rev. 1.0 2020-10-31- initial version
 
+[author[UGyeong] updated wiki at date[2020 Mon Nov 2 15:32:05]](https://github.com/swsnu/swpp2020-team5/wiki/Design-and-Planning/43f824831e53c2a5150673a4b2ec0aef0ec7992f)<br/>
 
 # 1. System architecture  
   
