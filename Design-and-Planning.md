@@ -268,6 +268,14 @@ props:
 	onPutPreferenceVector(dictionary:preferenceVector): Calls putPreferenceVector() with preferenceVector to modify user’s preferenceVector.  
 
 ### Directory: SignUp/
+> **•	SignUp**  
+state:
+method:
+subComponent:
+  CreateID(create-id)
+
+props:
+
 > **•	CreateID**  
   
 state:  
