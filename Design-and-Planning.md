@@ -1,5 +1,6 @@
 # 1. System architecture  
   
+[author[Choi] updated wiki at date[2020 Mon Nov 2 12:18:14]](https://github.com/swsnu/swpp2020-team5/wiki/Design-and-Planning/51cbccb3bdd94847c80b65734ed81946e582e9f8)<br/>
   
 ![MVT_MODEL](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/MVT_model_2.png)   
 
