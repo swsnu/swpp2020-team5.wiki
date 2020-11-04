@@ -1,6 +1,5 @@
 # AllTastesMatter - Requirements and Specification Document
 
-[author[UGyeong] updated wiki at date[2020 Wed Nov 4 13:06:55]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/c1422aa3f3aa4da5f316d0965852a2c950befb85)<br/>
 10/31/2020, version 1.1
 
 10/17/2020, version 1.0
