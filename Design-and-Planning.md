@@ -109,58 +109,63 @@ of the restaurant
 
 > **•	MainPage**
 
-state:  
-method:  
-subComponent:  
-	SideBar(sidebar): Shows sidebar on left side. This gets props(restaurantID=-1).  
-	RestaurantSummary(restaurant-summary): Gets props(name, rating, image, foodCategory, restaurantID) and shows restaurant summary.  
-props:  
-selectedRestaurantList: Restaurant list searched by search word.  
+**state:**
 
-onGetRestaurantList(str:props.params.searchWord): Calls getRestaurantList() with argument to get nearby restaurant’s information whose name corresponds to searchWord.  
+**method:**
+- subComponent:  
+- SideBar(sidebar): Shows sidebar on left side. This gets props(restaurantID=-1).  
+- RestaurantSummary(restaurant-summary): Gets props(name, rating, image, foodCategory, restaurantID) and shows restaurant summary.  
+
+**props:**
+
+- selectedRestaurantList: Restaurant list searched by search word.  
+- onGetRestaurantList(str:props.params.searchWord): Calls getRestaurantList() with argument to get nearby restaurant’s information whose name corresponds to searchWord.  
   
 ### Directory: DetailPage/
 
 > **•	Detailpage**  
 
-state:  
-method:  
-	
-subComponent:  
-	text (name): Selected restaurant’s name.  
-	text (food-category-text): Selected restaurant’s food category.  
-text (open-time): Selected restaurant’s opening hours.  
-	text (menu): Selected restaurant’s menu.  
-	text (rating): Selected restaurant’s customized rating.  
-text(rating-difference): Difference between customized and original   
-	img(food-image): Selected restaurant’s most popular menu.  
-	img(up-arrow): Shows up arrow when customized rating of selected restaurant is higher than average rating of selected restaurant.   
-	img(down-arrow): Shows down arrow when customized rating of selected restaurant is lower than average rating of selected restaurant.ratings.(=customized - original)  
-	
-Keywords (keywords): Gets props(keywordsList). And shows selected restaurant’s keywords  
+**state:**
 
-a (hyperlink tag: location-link): HyperLink to the location of the restaurant.   
-	ReviewList(review-list): Selected restaurant’s review lists  
-SideBar(): Sidebar on left side of the page. This gets props(restaurantID=this.restaurantID).  
-props:  
-	selectedRestaurant  
-	onGetRestaurantDetail(int: restaurantID): Calls getRestaurantDetail(this.props.match.restaurantID) to get restaurant detail.  
+**method:**
+	
+**subComponent:**
+- text (name): Selected restaurant’s name.  
+- text (food-category-text): Selected restaurant’s food category.  
+- text (open-time): Selected restaurant’s opening hours.  
+- text (menu): Selected restaurant’s menu.  
+- text (rating): Selected restaurant’s customized rating.  
+- text(rating-difference): Difference between customized and original   
+- img(food-image): Selected restaurant’s most popular menu.  
+- img(up-arrow): Shows up arrow when customized rating of selected restaurant is higher than average rating of selected restaurant.   
+- img(down-arrow): Shows down arrow when customized rating of selected restaurant is lower than average rating of selected restaurant.ratings.(=customized - original)  	
+- Keywords (keywords): Gets props(keywordsList). And shows selected restaurant’s keywords  
+- a(hyperlink tag: location-link): HyperLink to the location of the restaurant.   
+- ReviewList(review-list): Selected restaurant’s review lists  
+- SideBar(): Sidebar on left side of the page. This gets props(restaurantID=this.restaurantID).  
+
+**props:**
+- selectedRestaurant  
+- onGetRestaurantDetail(int: restaurantID): Calls getRestaurantDetail(this.props.match.restaurantID) to get restaurant detail.  
 
 > **•	ReviewList**  
 
-state:  
-	currentReviews: <Type: dict(key=siteName,value=list>: current review list.  
-selectedTab: <str(siteName)>  show reviews of siteName.  
-method:  
-	onClickTabButtonHandler(str(siteName)): Changes state.selectedTab to sitName.  
-subComponent:  
-	Review: Get props(content). and Shows the review content.  
-	button(‘naver-tab-button’) : Calls onClickTabButtonHandler(str(siteName))  
-	button(‘kakao-tab-button’): Calls onClickTabButtonHandler(str(siteName))  
-	button(‘atm-tab-button’): Calls onClickTabButtonHandler(str(siteName))  
-props:  
-	selectedReviews<Type: dict(key=siteName,value=list>: Reviews of selected restaurant  
-	onGetReviews(int: restaurantID): Calls getReviews(int: restaurantID)  
+**state:**
+- currentReviews: <Type: dict(key=siteName,value=list>: current review list.  
+- selectedTab: <str(siteName)>  show reviews of siteName.  
+
+**method:**
+- onClickTabButtonHandler(str(siteName)): Changes state.selectedTab to sitName.  
+
+**subComponent:**
+- Review: Get props(content). and Shows the review content.  
+- button(‘naver-tab-button’) : Calls onClickTabButtonHandler(str(siteName))  
+- button(‘kakao-tab-button’): Calls onClickTabButtonHandler(str(siteName))  
+- button(‘atm-tab-button’): Calls onClickTabButtonHandler(str(siteName))  
+
+**props:**
+- selectedReviews<Type: dict(key=siteName,value=list>: Reviews of selected restaurant  
+- onGetReviews(int: restaurantID): Calls getReviews(int: restaurantID)  
 	
   
 ### Directory: SideBar/
