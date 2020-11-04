@@ -1,20 +1,6 @@
 # AllTastesMatter - Requirements and Specification Document
 
-[author[Choi] updated wiki at date[2020 Fri Oct 30 12:53:18]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/adb1c1f48dff3f4924caa548fcb391a4129bfb50)<br/>
-[author[jongtaeklho] updated wiki at date[2020 Fri Oct 30 12:22:00]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/79c7641e3cc456c85b141f5824ef8de1d16c699f)<br/>
-[author[Choi] updated wiki at date[2020 Fri Oct 30 11:49:37]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/b1372088982b73ea410fd24a27f707df171a2f02)<br/>
-[author[Choi] updated wiki at date[2020 Fri Oct 30 11:37:05]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/faa945d883772b60b45d1ae941ea56dd20ff65c8)<br/>
-[author[jongtaeklho] updated wiki at date[2020 Fri Oct 30 11:28:56]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/12de2d90b88e7d251cce8761743ecb1bc701d0ec)<br/>
-[author[jongtaeklho] updated wiki at date[2020 Fri Oct 30 11:20:53]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/95957514a0bb7d82e78871195f13b475bcca6287)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 14:46:32]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/3aa5a0bf2595ddc849aeab631975747701630f03)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 14:43:05]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/55e57e9626d230a43e02d0887545408e0afe8283)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 14:40:28]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/f304199d521eb3e1b6161250f2b9c795e071042d)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 10:54:55]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/8edddfe5d74281432b4ddefabe2b5a1291709604)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 10:50:50]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/d23bf49b0a5d684f9aa92a80f1873ae7b91c87a1)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 10:43:08]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/eacc5e395dbf6aeba877c47489b37d33eeed1ee7)<br/>
-[author[UGyeong] updated wiki at date[2020 Wed Oct 28 10:41:48]](https://github.com/swsnu/swpp2020-team5/wiki/Requirements-and-Specification/c20365d8fd30a9e23ee6da9f713fb09e12d94c48)<br/>
-## Document Revision History
-
+10/31/2020, version 1.1
 10/17/2020, version 1.0
 
 ## Project Abstract
