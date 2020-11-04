@@ -106,8 +106,8 @@ of the restaurant
 
 ## Container  
 ### Directory: MainPage/  
-
-> **•	MainPage**
+  
+### **•	MainPage**  
 
 **state:**
 
@@ -121,13 +121,14 @@ of the restaurant
 - selectedRestaurantList: Restaurant list searched by search word.  
 - onGetRestaurantList(str:props.params.searchWord): Calls getRestaurantList() with argument to get nearby restaurant’s information whose name corresponds to searchWord.  
   
-### Directory: DetailPage/
+  
+### Directory: DetailPage/  
 
-> **•	Detailpage**  
+### **•	Detailpage**  
+  
+**state:**  
 
-**state:**
-
-**method:**
+**method:**  
 	
 **subComponent:**
 - text (name): Selected restaurant’s name.  
@@ -147,9 +148,10 @@ of the restaurant
 **props:**
 - selectedRestaurant  
 - onGetRestaurantDetail(int: restaurantID): Calls getRestaurantDetail(this.props.match.restaurantID) to get restaurant detail.  
-
-> **•	ReviewList**  
-
+  
+  
+### **•	ReviewList**  
+  
 **state:**
 - currentReviews: <Type: dict(key=siteName,value=list>: current review list.  
 - selectedTab: <str(siteName)>  show reviews of siteName.  
@@ -168,150 +170,164 @@ of the restaurant
 - onGetReviews(int: restaurantID): Calls getReviews(int: restaurantID)  
 	
   
-### Directory: SideBar/
-> **•	SideBar**   
+### Directory: SideBar/  
+### **•	SideBar**   
 
-state:  
-	searchWord: <Type: str> Current search word typed by user  
-	tabMode: <Type: str> tab navigation  
-method:  
-	onClickSearchHandler(str:searchWord)): Pushes history to /main/:searchWord.  
-onClickTabButtonHandler(str: tabMode): Changes state.tabMode to tabMode. By tabMode, renders MyInfoTab, LocationTab, FoodCategoryTab or PreferenceVectorTab  
-onClickPreferenceTabButtonHandler(): Navigates sidebar to preference tab.  
-onClickLogoButtonHandler(): Resets state.searchWord and pushes history to main search page, e.g. /main/.  
-subComponent:  
-	input(search-input): Gets search word from user and gives it to state.searchWord.  
-	button(search-button): Calls onClickSearchHandler(state.searchWord) when clicked.  
-	button(my-info-tab-button): Calls onClickTabButtonHandler(‘myInfo’) when clicked.  
-	button(location-tab-button): Calls onClickTabButtonHandler(‘location’) when clicked.  
-	button(food-category-tab-button): Calls onClickTabButtonHandler(‘foodCategory’) when clicked.  
-button(preference-vector-tab-button): Calls onClickTabButtonHandler(‘preferenceVector’) when clicked.  
-button(logo-button): Calls onClickLogoHandler() when clicked. This has src image of our logo.  
-MyInfoTab(my-info-tab): This shows user’s current status() and enables user to logout. This gets props(props.restaurantID).  
-LocationTab(location-tab): User can change search location in this tab.  
-FoodCategoryTab(food-category-tab): User can change user’s food category to search in this tab.  
-PreferenceVectorTab(preference-vector-tab): User can change preference vector in this tab.  
-  
-props:   
-	restaurantID: In MainPage this is -1, in DetailPage this is real restaurant id.  
+**state:**
+- searchWord: <Type: str> Current search word typed by user  
+- tabMode: <Type: str> tab navigation  
 
-> **•	MyInfoTab**
-  
-state:   
-	rating:<Type:int>  
-	content:<Type:str>  
-method:  
-	onClickSignOutHandler(): Calls props.onGetSignOut() to logout.  
-	onClickConfirmHandler():Calls onPostMyReview(float: state.rating,str: state.content), int: restaurantID)).  
-subComponent:  
-  
-	text(name): User’s name.  
-	text(welcome-text): this shows welcome message in MainPage.  
-	input(review-input): Gets user’s review content input and changes the state.content.   
-	img(welcome-img): this shows welcome image in MainPage.  
-	button(sign-out-button): Calls onClickSignOutHandler() when clicked.  
-button(review-confirm): Calls onClickConfirmHandler().  
-	reactstars(rate-star): Change the state.rating when clicked.  
-	MyReivew(my-review): this shows each review. This gets props(reviewID, content, createTime).  
-props:  
-	selectedUser: User info(name)  
-	myReviewList:  
-	onPostMyReview(int: restaurantID, string: content, float: rating, Date: createTime): Calls postMyReview to leave rating and review of selected restaurant.  
-	onGetUser(): Calls getUser() to get user info(name).  
-	onGetSignOut(): Calls getSignOut() to sign out.  
-	onGetMyReviewList(restaurantID):Calls getMyReviewList(restaurantID) to get my review list of selected restaurant when props.restaurantID is not -1.  
-	restaurantID: In MainPage this is -1, in DetailPage this is real restaurant id(not negative).  
-  
-> **•	LocationTab**  
-  
-state:  
-	currentLocationInput: <Type: str> Current location typed by user.  
-locationCandidateList: <Type: List of dictionaries> Current location candidates searched by currentLocationInput.  
-method:  
-	onChangeLocationInputHandler(): Brings several location candidates.  
-onClickLocationCandidateHandler(dictionary:locationCandidate): Calls props.onPutSearchLocation(locationCandidate) and makes currentLocationInput blank.  
+**method:**
+- onClickSearchHandler(str:searchWord)): Pushes history to /main/:searchWord.  
+- onClickTabButtonHandler(str: tabMode): Changes state.tabMode to tabMode. By tabMode, renders MyInfoTab, LocationTab, FoodCategoryTab or PreferenceVectorTab  
+- onClickPreferenceTabButtonHandler(): Navigates sidebar to preference tab.  
+- onClickLogoButtonHandler(): Resets state.searchWord and pushes history to main search page, e.g. /main/.  
 
-subComponent:  
-	text(user-search-location): Shows current user’s searchLocation.  
-	input(location-input): Gets location to search from user and gives it to state. currentLocationInput.  
-	button(location-candidate-button): Exists for each location candidate. This shows each location candidate’s address_name and calls onClickLocationCandidateHandler with each location candidate when clicked. (*This is from Kakao API, so naming convention is different from us)  
+**subComponent:**
+- input(search-input): Gets search word from user and gives it to state.searchWord.  
+- button(search-button): Calls onClickSearchHandler(state.searchWord) when clicked.  
+- button(my-info-tab-button): Calls onClickTabButtonHandler(‘myInfo’) when clicked.  
+- button(location-tab-button): Calls onClickTabButtonHandler(‘location’) when clicked.  
+- button(food-category-tab-button): Calls onClickTabButtonHandler(‘foodCategory’) when clicked.  
+- button(preference-vector-tab-button): Calls onClickTabButtonHandler(‘preferenceVector’) when clicked.  
+- button(logo-button): Calls onClickLogoHandler() when clicked. This has src image of our logo.  
+- MyInfoTab(my-info-tab): This shows user’s current status() and enables user to logout. This gets props(props.restaurantID).  
+- LocationTab(location-tab): User can change search location in this tab.  
+- FoodCategoryTab(food-category-tab): User can change user’s food category to search in this tab.  
+- PreferenceVectorTab(preference-vector-tab): User can change preference vector in this tab.  
 
-props:  
-	currentSearchLocation: Current user’s search location.  
-	onGetSearchLocation: Calls getSearchLocation() to get currentSearchLocation.  
- 	onPutSearchLocation(dictionary:searchLocation): Calls putSearchLocation() to modify user’s search location.  
+**props:**
+- restaurantID: In MainPage this is -1, in DetailPage this is real restaurant id.  
+  
+### **•	MyInfoTab**
+  
+**state:**   
+- rating:<Type:int>  
+- content:<Type:str>  
 
-> **•	FoodCategoryTab**  
+**method:**  
+- onClickSignOutHandler(): Calls props.onGetSignOut() to logout.  
+- onClickConfirmHandler():Calls onPostMyReview(float: state.rating,str: state.content), int: restaurantID)).  
+
+**subComponent:**  
+- text(name): User’s name.  
+- text(welcome-text): this shows welcome message in MainPage.  
+- input(review-input): Gets user’s review content input and changes the state.content.   
+- img(welcome-img): this shows welcome image in MainPage.  
+- button(sign-out-button): Calls onClickSignOutHandler() when clicked.  
+- button(review-confirm): Calls onClickConfirmHandler().  
+- reactstars(rate-star): Change the state.rating when clicked.  
+- MyReivew(my-review): this shows each review. This gets props(reviewID, content, createTime).  
+
+**props:**  
+- selectedUser: User info(name)  
+- myReviewList:  
+- onPostMyReview(int: restaurantID, string: content, float: rating, Date: createTime): Calls postMyReview to leave rating and review of selected restaurant.  
+- onGetUser(): Calls getUser() to get user info(name).  
+- onGetSignOut(): Calls getSignOut() to sign out.  
+- onGetMyReviewList(restaurantID):Calls getMyReviewList(restaurantID) to get my review list of selected restaurant when props.restaurantID is not -1.  
+- restaurantID: In MainPage this is -1, in DetailPage this is real restaurant id(not negative).  
   
-state:  
-	foodCategory: <Type: dictionary(key=str, value=bool)> Current food category in this tab.  
-method:   
-onGetFoodCategoryHandler() : Calls props.getFoodCategory()  to get user’s current food category.  
-onClickFoodTypeHandler(str:foodType): Toggles state.foodCategory[foodType].  
-onClickConfirmHandler(): Calls props.onPutFoodCategory(state.foodCategory) to confirm the change of user’s foodCategory.  
+### **•	LocationTab**    
+
+**state:**  
+- CurrentLocationInput: <Type: str> Current location typed by user.  
+- locationCandidateList: <Type: List of dictionaries> Current location candidates searched by currentLocationInput.  
+
+**method:**  
+- onChangeLocationInputHandler(): Brings several location candidates.  
+- onClickLocationCandidateHandler(dictionary:locationCandidate): Calls props.onPutSearchLocation(locationCandidate) and makes currentLocationInput blank.  
+
+**subComponent:**  
+- text(user-search-location): Shows current user’s searchLocation.  
+- input(location-input): Gets location to search from user and gives it to state. currentLocationInput.  
+- button(location-candidate-button): Exists for each location candidate. This shows each location candidate’s address_name and calls
+ onClickLocationCandidateHandler with each location candidate when clicked. (*This is from Kakao API, so naming convention is different from us)  
+
+**props:**  
+- currentSearchLocation: Current user’s search location.  
+- onGetSearchLocation: Calls getSearchLocation() to get currentSearchLocation.  
+- onPutSearchLocation(dictionary:searchLocation): Calls putSearchLocation() to modify user’s search location.  
+
+### **•	FoodCategoryTab**  
   
-subComponent:  
-	button(food-type-button:src=food-image, text=food-type): Shows red-filled image if selected, else empty image. Calls onClickFoodTypeHandler with its text when clicked.  
-	button(confirm-button): Calls onClickConfirmHandler(), when clicked.  
-props:  
-	onGetFoodCategory(): Calls getFoodCategory() to get user’s current food category for initial showing.  
-	onPutFoodCategory(dictionary:foodCategory): Calls putFoodCategory(foodCategory) to modify user’s foodCategory.  
+**state:**  
+- foodCategory: <Type: dictionary(key=str, value=bool)> Current food category in this tab.  
+
+**method:**   
+- onGetFoodCategoryHandler() : Calls props.getFoodCategory()  to get user’s current food category.  
+- onClickFoodTypeHandler(str:foodType): Toggles state.foodCategory[foodType].  
+- onClickConfirmHandler(): Calls props.onPutFoodCategory(state.foodCategory) to confirm the change of user’s foodCategory.    
+
+**subComponent:**  
+- button(food-type-button:src=food-image, text=food-type): Shows red-filled image if selected, else empty image. Calls onClickFoodTypeHandler with its text when clicked.  
+- button(confirm-button): Calls onClickConfirmHandler(), when clicked.  
+
+**props:**  
+- onGetFoodCategory(): Calls getFoodCategory() to get user’s current food category for initial showing.  
+- onPutFoodCategory(dictionary:foodCategory): Calls putFoodCategory(foodCategory) to modify user’s foodCategory.  
 	  
-> **•	PreferenceVectorTab**  
+### **•	PreferenceVectorTab**  
   
-state:  
-	currentPreferenceVector: <Type: dictionary(key=str, value=int)> current preference vector in this tab.  
-method:  
-	onChangeFactor(str:factor, int:value): Changes the value of selected factor in the state.currentPreferenceVector with argument value.  
-	onClickConfirmHandler(): Calls onPutPreferenceVector(state.currentPreferenceVector) to change user’s preference vector.  
-  
-subComponent:  
-	range(factor): Calls onChangeFactor(str:factor, int:value) when bar is moved by user.  
-	button(confirm-button): Calls onClickconfirm() when clicked.  
-props:  
-	currentPreferenceVector: current user’s preference vector.  
-	onGetPreferenceVector(): Calls getPrefenceVector to get user’s current preference vector.   
-	onPutPreferenceVector(dictionary:preferenceVector): Calls putPreferenceVector() with preferenceVector to modify user’s preferenceVector.  
+**state:**  
+- currentPreferenceVector: <Type: dictionary(key=str, value=int)> current preference vector in this tab.  
+
+**method:**  
+- onChangeFactor(str:factor, int:value): Changes the value of selected factor in the state.currentPreferenceVector with argument value.  
+- onClickConfirmHandler(): Calls onPutPreferenceVector(state.currentPreferenceVector) to change user’s preference vector.  
+
+**subComponent:**  
+- range(factor): Calls onChangeFactor(str:factor, int:value) when bar is moved by user.  
+- button(confirm-button): Calls onClickconfirm() when clicked.  
+
+**props:**  
+- currentPreferenceVector: current user’s preference vector.  
+- onGetPreferenceVector(): Calls getPrefenceVector to get user’s current preference vector.   
+- onPutPreferenceVector(dictionary:preferenceVector): Calls putPreferenceVector() with preferenceVector to modify user’s preferenceVector.  
 
 ### Directory: SignUp/
-> **•	SignUp**  
-state:
-method:
-subComponent:
-  CreateID(create-id)
-
-props:
-
-> **•	CreateID**  
+### **•	SignUp**  
   
-state:  
+**state:**  
+
+**method:**  
+
+**subComponent:**  
+- CreateID(create-id)  
+
+**props:**  
+  
+### **•	CreateID**  
+  
+**state:**  
 	{  
 		userInfo: {  
 			username:<Type: str>   
 			email:<Type:str>,   
 			password:<Type:str>,  
 			foodList:<Type:dict(key=str, value:bool)>  
-},  
-verifyPassword:<Type:str>  
-mode:<Type:str> (‘ID’ or ‘Preference’, default is ‘ID’)  
-}  
+                          },  
+              verifyPassword:<Type:str>,  
+              mode:<Type:str> (‘ID’ or ‘Preference’, default is ‘ID’)  
+        }  
   	
-method:  
-	onClickConfirmHandler(): Changes mode of state to CreatePreferenceVector to show CreatePreferencVector.  
+**method:**  
+- onClickConfirmHandler(): Changes mode of state to CreatePreferenceVector to show CreatePreferencVector.  
+
+**subComponent:**  
+- input(username-input): Changes username of state.userInfo.  
+- input(email-input): Changes email of state.userInfo.  
+- input(password-input): Changes password of state.userInfo.  
+- input(verify-password-input): Changes verifyPassword of state.  
+- text(verfiy-password-sentence): If the verify-password-input’s value is not equal to username-input’s value, then this shows warning sentence(‘Password not verified.’). Else, password is verified.  
+- button(confirm-button): Calls onClickConfirmHandler() to change mode if input values are valid(every input is given(not blank) && password is verified). If input values are not valid, this button is disabled.   
+- CreatePreferenceVector: Initially this is disabled. If state.mode changes into ‘Preference’, all components except this are disabled and gets props(userInfo) and shows CreatePreferenceVector.  
+
+**props:**  
   
-subComponent:  
-	input(username-input): Changes username of state.userInfo.  
-input(email-input): Changes email of state.userInfo.  
-input(password-input): Changes password of state.userInfo.  
-input(verify-password-input): Changes verifyPassword of state.  
-text(verfiy-password-sentence): If the verify-password-input’s value is not equal to username-input’s value, then this shows warning sentence(‘Password not verified.’). Else, password is verified.  
-button(confirm-button): Calls onClickConfirmHandler() to change mode if input values are valid(every input is given(not blank) && password is verified). If input values are not valid, this button is disabled.   
-CreatePreferenceVector: Initially this is disabled. If state.mode changes into ‘Preference’, all components except this are disabled and gets props(userInfo) and shows CreatePreferenceVector.  
-props:  
+### **•	CreatePreferenceVector**
   
-> **•	CreatePreferenceVector**
-  
-state:  
+**state:**  
 	userInfo: {  
 			username:<Type: str>   
 			email:<Type:str>,   
@@ -319,78 +335,90 @@ state:
 			foodList:<Type:dict>  
 },  
   
-method:  
-	onClickFoodHandler(foodName(str)): Toggles value of selected food in the state.userInfo.foodList.  
-onClickConfirmHandler: Calls onPostSignUp(state.userInfo) to sign up.  
-  	
-subComponent:  
-	img(food-image): Calls onClickFoodHandler(str:foodName) when clicked.  
-	button(confirm-button): Calls onClickConfirmHandler to sign up.  
-props:  
-	userInfo: given from the CreateID page.  
-	onPostSignUp(dict:userInfo): Calls postSignUp(userInfo) to sign up.  
+**method:**  
+- onClickFoodHandler(foodName(str)): Toggles value of selected food in the state.userInfo.foodList.  
+- onClickConfirmHandler: Calls onPostSignUp(state.userInfo) to sign up.  	
 
-> **•	SignIn**  
+**subComponent:**  
+- img(food-image): Calls onClickFoodHandler(str:foodName) when clicked.  
+- button(confirm-button): Calls onClickConfirmHandler to sign up.  
+
+**props:**  
+- userInfo: given from the CreateID page.  
+- onPostSignUp(dict:userInfo): Calls postSignUp(userInfo) to sign up.  
+
+### **•	SignIn**  
   
-state:  
-	email: <Type: str> Email typed by user.  
-	password: <Type: str> Password typed by user.  
-method:  
-	onClickSignInHandler(): Calls onPostSignIn(state.email, state.password) to try to login.  
-subComponent:  
-	input(email-input): Gets email and gives it to state.email.  
-	input(password-input): Gets password and gives it to state.password.  
-	button(sign-in-button): Calls onClickSignInHandler() when clicked.  
-	a(sign-up-link): Pushes history to Sign-Up Page, e.g. /sign-up/.  
-props:  
-	onPostSignIn(str:email, str:password): Calls postSignIn(email, password). This requests backend to sign in.  
+**state:**  
+- email: <Type: str> Email typed by user.  
+- password: <Type: str> Password typed by user.  
+
+**method:**  
+- onClickSignInHandler(): Calls onPostSignIn(state.email, state.password) to try to login.  
+
+**subComponent:**  
+- input(email-input): Gets email and gives it to state.email.  
+- input(password-input): Gets password and gives it to state.password.  
+- button(sign-in-button): Calls onClickSignInHandler() when clicked.  
+- a(sign-up-link): Pushes history to Sign-Up Page, e.g. /sign-up/.  
+
+**props:**  
+- onPostSignIn(str:email, str:password): Calls postSignIn(email, password). This requests backend to sign in.  
   
 ## Component
 
 ### Directory: DetailPage/  
   
-> **•	OtherReview**  
+### **•	OtherReview**  
   
-state:   
-	isSummary: <Type: bool> true if review content is in summary form.  
-method:  
-	onClickContentHandler(): Spread out the content to show the full content if the review content is currently in summarized form. And close the content to show the summarized form  if review content is currently in full content form.   
-   
-subComponent:  
-	button(content): Summarized review content. Calls onClickContentHandler() when clicked.   
-	reactstar(rating-star): Rating of the reviewer in star form.  
-	text(rating-text): Rating of the review as a number(text).  
-	text(author-name): Author name of the review.  
-	text(create-time): Create time of the review.  
-props:  
+**state:**   
+- isSummary: <Type: bool> true if review content is in summary form.  
+
+**method:**  
+- onClickContentHandler(): Spread out the content to show the full content if the review content is currently in summarized form. And close the content to show the summarized form  if review content is currently in full content form.    
+
+**subComponent:**  
+- button(content): Summarized review content. Calls onClickContentHandler() when clicked.   
+- reactstar(rating-star): Rating of the reviewer in star form.  
+- text(rating-text): Rating of the review as a number(text).  
+- text(author-name): Author name of the review.  
+- text(create-time): Create time of the review.  
+
+**props:**  
   
-> **•	Keywords**  
+### **•	Keywords**  
   
-state:  
-method:  
-subComponent:  
-	text(keywords): Keywords cloud. This shows each keyword in size proportional to its frequency.  
-props:  
-keywords: <Type dict>: key=(string: keyword), value=(int: frequency)  
+**state:**    
+
+**method:**    
+
+**subComponent:**    
+- text(keywords): Keywords cloud. This shows each keyword in size proportional to its frequency.  
+
+**props:**    
+- keywords: <Type dict>: key=(string: keyword), value=(int: frequency)  
   
 ### Directory: MainPage/  
   
-> **•	RestaurantSummary**  
+### **•	RestaurantSummary**  
   
-state:  
-method:  
-	onClickRestaurantHandler(int: restaurantID): Pushes history to the selected Restaurant’s detail page. e.g. /detail/:restaurantID/  
-subComponent:  
-	img(restaurant-image): Restaurant’s most popular menu. Calls  onClickRestaurantHandler(props.restaurantID) when clicked.   
-text(restaurant-name-text): Restaurant’s name. Calls onClickRestaurantHandler() when clicked.   
-text(rating-text): Restaurant’s customized rating.  
-text(food-category-text): Restaurant’s category.  
-props:  
-	name  
-	rating  
-	img  
-	foodCategory  
-restaurantID  
+**state:**  
+
+**method:**  
+- onClickRestaurantHandler(int: restaurantID): Pushes history to the selected Restaurant’s detail page. e.g. /detail/:restaurantID/  
+
+**subComponent:**  
+- img(restaurant-image): Restaurant’s most popular menu. Calls  onClickRestaurantHandler(props.restaurantID) when clicked.   
+- text(restaurant-name-text): Restaurant’s name. Calls onClickRestaurantHandler() when clicked.   
+- text(rating-text): Restaurant’s customized rating.  
+- text(food-category-text): Restaurant’s category.  
+
+**props:**  
+- name  
+- rating  
+- img  
+- foodCategory  
+- restaurantID  
   
 userReducer  
 getRestaurantDetail() diff(customized-avg 계산)  
@@ -398,129 +426,137 @@ getRestaurantDetail() diff(customized-avg 계산)
   
 ### Directory: SideBar/  
   
-> **•	MyReview**  
+### **•	MyReview**  
   
-state:  
-	content:<Type:str> My review’s content. This is initialized with props.content.  
-	isEdit: <Type: bool> True if it is in editing state. Default is false.  
-method:  
-	onClickEditHandler(): change state.isEdit to True.  
-onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date())  
-onClickDeleteHandler(): Calls props.onDeleteReview(props.reviewID).  
-	onClickCancelHandler(): Change state.isEdit to False.  
-subComponent:  
-	button(review-edit): Calls onClickEditHandler() when clicked. After, this becomes review-edit-done button.  
-button(review-edit-done): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button. If state.content is blank, this button is disabled.  
-	button(review-delete): Calls onClickDeleteHandler() when clicked. This exists only if state.isEdit is false, else, this becomes review-cancel button.   
-	button(review-cancel): Calls onClickCancelHandler() when clicked. This exists only if state.isEdit is true, else, this becomes review-delete button.   
-	reactstar(rating-star): Shows the rating of the reviewer in star form.  
-text(rating-text): Shows number of stars.  
-text(create-time):Shows the create time of the review.  
-props:  
-	reviewID  
-	content  
-	createTime  
-onPutReview(int: reviewID, str: content, Date: time): Calls putReview() with argumemts.  
-	onDeleteReview(int: reviewID): Calls deleteReview() with argument.  
+**state:**  
+- content:<Type:str> My review’s content. This is initialized with props.content.  
+- isEdit: <Type: bool> True if it is in editing state. Default is false.  
+
+**method:**  
+- onClickEditHandler(): change state.isEdit to True.  
+- onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date())  
+- onClickDeleteHandler(): Calls props.onDeleteReview(props.reviewID).  
+- onClickCancelHandler(): Change state.isEdit to False.  
+
+**subComponent:**  
+- button(review-edit): Calls onClickEditHandler() when clicked. After, this becomes review-edit-done button.  
+- button(review-edit-done): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button. If state.content is blank, this button is disabled.  
+- button(review-delete): Calls onClickDeleteHandler() when clicked. This exists only if state.isEdit is false, else, this becomes review-cancel button.   
+- button(review-cancel): Calls onClickCancelHandler() when clicked. This exists only if state.isEdit is true, else, this becomes review-delete button.   
+- reactstar(rating-star): Shows the rating of the reviewer in star form.  
+- text(rating-text): Shows number of stars.  
+- text(create-time):Shows the create time of the review.  
+
+**props:**  
+- reviewID  
+- content  
+- createTime  
+- onPutReview(int: reviewID, str: content, Date: time): Calls putReview() with argumemts.  
+- onDeleteReview(int: reviewID): Calls deleteReview() with argument.  
   
 ## Store  
 ### Directory:Reducer/  
   
-> **•	restaurantReducer**  
+### **•	restaurantReducer**  
   
-state  
+**state**  
 {  
-restaurantSummaryList: [  
-{  
+    restaurantSummaryList: [  
+    {  
 	id: int  
 	name: str,   
-customizedRating: float,  
-imageURL: url,  
-foodCategory: str,  
-},  
-],  
-restaurantDetail: {  
+        customizedRating: float,  
+        imageURL: url,  
+        foodCategory: str,  
+    },],  
+    restaurantDetail: {  
 	id: int  
-name: str,   
-customizedRating: float,  
-imageURL: url,  
-foodCategory: str,  
+        name: str,   
+        customizedRating: float,  
+        imageURL: url,  
+        foodCategory: str,  
 	openTime: str,  
 	menu: str,  
 	keywords: dict(key=str:keywords, value=int:frequency),  
 	ratingDifference: float   // customized - original_average  
+    }  
 }  
-}  
-method:  
-	getRestaurantList(str: searchWord): Get nearby restaurant’s summary information list from “/api/restaurant/search/:searchWord”.  
-getRestaurantDetail(int: restaurantID): Get restaurant’s detail information from “/api/restaurant/:id/detail”.  
-  	
-subComponent:  
-props:  
+
+**method:**  
+- getRestaurantList(str: searchWord): Get nearby restaurant’s summary information list from “/api/restaurant/search/:searchWord”.  
+- getRestaurantDetail(int: restaurantID): Get restaurant’s detail information from “/api/restaurant/:id/detail”.  	
+
+**subComponent:**  
+
+**props:**  
   
-> **•	reviewReducer**  
+### **•	reviewReducer**  
   
-state:  
-	{  
-		myReview: [  
-{  
-	id: int,  
-	content: str,  
-	rating: float,  
-	createTime: Date,  
-	authorName: str  
-},  
-]  
-		otherReview: [  
-{  
-	id: int,  
-	content: str,  
-	rating: float,  
-	createTime: Date,  
-	authorName: str  
-},  
-]  
-	}  
-method:  
-	getMyReview(int: restaurantID): Get my review of this restaurant from “/api/restaurant/:restaurantID/my-review”   
-	getOtherReview(int: restaurantID): Get other review of this restaurant from “/api/restaurant/:id/other-review”  
-	postMyReview(int: restaurantID, float: rating, Date: createTime, int: restaurantID): Post my review with arguments e.g. “/api/restaurant/:restaurantID/my-review”   
-	putReview(int: reviewID, string: content, Date: createTime): Put changed review to “/api/review/:id” If logged-in use is not the author of this review, 403 error occurs. If review that has reviewID does not exist, 404 error occurs.  
-	deleteReview(int: reviewID): Delete the review from “/api/review/:id” If logged-in use is not the author of this review, 403 error occurs. If review that has reviewID does not exist, 404 error occurs.  
-subComponent:  
-props:  
+**state:**  
+    {  
+	myReview: [  
+        {  
+	    id: int,  
+	    content: str,  
+	    rating: float,  
+	    createTime: Date,  
+	    authorName: str  
+        },],  
   
-> **•	userReducer**  
+	otherReview: [  
+        {  
+	    id: int,  
+	    content: str,  
+	    rating: float,  
+	    createTime: Date,  
+	    authorName: str  
+        },]  
+    }  
+
+**method:**  
+- getMyReview(int: restaurantID): Get my review of this restaurant from “/api/restaurant/:restaurantID/my-review”   
+- getOtherReview(int: restaurantID): Get other review of this restaurant from “/api/restaurant/:id/other-review”  
+- postMyReview(int: restaurantID, float: rating, Date: createTime, int: restaurantID): Post my review with arguments e.g. “/api/restaurant/:restaurantID/my-review”   
+- putReview(int: reviewID, string: content, Date: createTime): Put changed review to “/api/review/:id” If logged-in use is not the author of this review, 403 error occurs. If review that has reviewID does not exist, 404 error occurs.  
+- deleteReview(int: reviewID): Delete the review from “/api/review/:id” If logged-in use is not the author of this review, 403 error occurs. If review that has reviewID does not exist, 404 error occurs.  
+
+**subComponent:**  
+
+**props:**  
   
-state:  
-	{  
-		searchLocation: {  
-			address_name: str  
-			latitude: float  
-			longitude: float  
-}  
-		foodCategory: {  
-	korean: bool,  
-	western: boo,l  
-}  
-		preferenceVector: {  
-			spicy: int,  
-	greasy: int,  
-}  
-	}  
-method:  
-getSignOut(): Sign out user. “/api/sign-out”  
-postSignIn(str: email, str: password): Sign in user whose info matches argument email and password. “/api/sign-in” If authenticated, pushes history to MainPage, e.g. /main/. Else, alert ‘Incorrect email or password’.  
-postSignUp(str: name, str: email, str: password, dict: FoodList): Sign up user with arguments “/api/sign-up” If succeeds, pushes history to Sign-In Page, e.g. /sign-in/. If failed, alert ‘Sign up Failed!’.  
-getSearchLocation(): Get user’s search location in dictionary. “/api/user/search-location”  
-getFoodCategory(): Get user’s food category dictionary. “/api/user/food-category”  
-getPreferenceVector(): Get user’s preference vector in dictionary. “/api/user/preference-vector”  
-putSearchLocation(dict: searchLocation): Edit user’s search location. “/api/user/search-location”  
-putFoodCategory(dict: foodCategory): Edit user’s food category to search. “/api/user/food-category”  
-putPreferenceVector(dict: preference): Edit user’s preference vector. “/api/user/preference-vector”  
+### **•	userReducer**  
   
-subComponent:  
-props:  
+**state:**  
+    {  
+        searchLocation: {  
+	    address_name: str  
+	    latitude: float  
+	    longitude: float  
+        },  
+	foodCategory: {  
+	    korean: bool,  
+	    western: boo,l  
+        },  
+	preferenceVector: {  
+	    spicy: int,  
+	    greasy: int,  
+        },  
+    }  
+
+**method:**  
+- getSignOut(): Sign out user. “/api/sign-out”  
+- postSignIn(str: email, str: password): Sign in user whose info matches argument email and password. “/api/sign-in” If authenticated, pushes history to - MainPage, e.g. /main/. Else, alert ‘Incorrect email or password’.  
+- postSignUp(str: name, str: email, str: password, dict: FoodList): Sign up user with arguments “/api/sign-up” If succeeds, pushes history to Sign-In Page, e.g. /sign-in/. If failed, alert ‘Sign up Failed!’.  
+- getSearchLocation(): Get user’s search location in dictionary. “/api/user/search-location”  
+- getFoodCategory(): Get user’s food category dictionary. “/api/user/food-category”  
+- getPreferenceVector(): Get user’s preference vector in dictionary. “/api/user/preference-vector”  
+- putSearchLocation(dict: searchLocation): Edit user’s search location. “/api/user/search-location”  
+- putFoodCategory(dict: foodCategory): Edit user’s food category to search. “/api/user/food-category”  
+- putPreferenceVector(dict: preference): Edit user’s preference vector. “/api/user/preference-vector”  
+  
+**subComponent:**  
+
+**props:**  
   
 # 4. Component Relations
 ![COMPONENT_RELATIONS](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/Components_relation.jpg)  
