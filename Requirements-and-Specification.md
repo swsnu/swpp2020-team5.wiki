@@ -1,6 +1,7 @@
 # AllTastesMatter - Requirements and Specification Document
 
 10/31/2020, version 1.1
+
 10/17/2020, version 1.0
 
 ## Project Abstract
