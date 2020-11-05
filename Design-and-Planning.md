@@ -300,16 +300,17 @@ of the restaurant
 ### **•	CreateID**  
   
 **state:**  
-	{  
-		userInfo: {  
+{  
+- userInfo: {  
 			username:<Type: str>   
 			email:<Type:str>,   
 			password:<Type:str>,  
 			foodList:<Type:dict(key=str, value:bool)>  
                           },  
-              verifyPassword:<Type:str>,  
-              mode:<Type:str> (‘ID’ or ‘Preference’, default is ‘ID’)  
-        }  
+- verifyPassword:<Type:str>,  
+- mode:<Type:str> (‘ID’ or ‘Preference’, default is ‘ID’)  
+        
+}  
   	
 **method:**  
 - onClickConfirmHandler(): Changes mode of state to CreatePreferenceVector to show CreatePreferencVector.  
@@ -328,7 +329,7 @@ of the restaurant
 ### **•	CreatePreferenceVector**
   
 **state:**  
-	userInfo: {  
+- userInfo: {  
 			username:<Type: str>   
 			email:<Type:str>,   
 			password:<Type:str>,  
@@ -460,8 +461,8 @@ getRestaurantDetail() diff(customized-avg 계산)
 ### **•	restaurantReducer**  
   
 **state**  
-{  
-    restaurantSummaryList: [  
+{
+- restaurantSummaryList: [  
     {  
 	id: int  
 	name: str,   
@@ -469,7 +470,7 @@ getRestaurantDetail() diff(customized-avg 계산)
         imageURL: url,  
         foodCategory: str,  
     },],  
-    restaurantDetail: {  
+- restaurantDetail: {  
 	id: int  
         name: str,   
         customizedRating: float,  
@@ -480,7 +481,8 @@ getRestaurantDetail() diff(customized-avg 계산)
 	keywords: dict(key=str:keywords, value=int:frequency),  
 	ratingDifference: float   // customized - original_average  
     }  
-}  
+
+} 
 
 **method:**  
 - getRestaurantList(str: searchWord): Get nearby restaurant’s summary information list from “/api/restaurant/search/:searchWord”.  
@@ -493,17 +495,16 @@ getRestaurantDetail() diff(customized-avg 계산)
 ### **•	reviewReducer**  
   
 **state:**  
-    {  
-	myReview: [  
+{  
+- myReview: [  
         {  
 	    id: int,  
 	    content: str,  
 	    rating: float,  
 	    createTime: Date,  
 	    authorName: str  
-        },],  
-  
-	otherReview: [  
+        }],  
+- otherReview: [  
         {  
 	    id: int,  
 	    content: str,  
@@ -511,7 +512,8 @@ getRestaurantDetail() diff(customized-avg 계산)
 	    createTime: Date,  
 	    authorName: str  
         },]  
-    }  
+
+}  
 
 **method:**  
 - getMyReview(int: restaurantID): Get my review of this restaurant from “/api/restaurant/:restaurantID/my-review”   
@@ -527,21 +529,22 @@ getRestaurantDetail() diff(customized-avg 계산)
 ### **•	userReducer**  
   
 **state:**  
-    {  
-        searchLocation: {  
+{  
+- searchLocation: {  
 	    address_name: str  
 	    latitude: float  
 	    longitude: float  
         },  
-	foodCategory: {  
+- foodCategory: {  
 	    korean: bool,  
 	    western: boo,l  
         },  
-	preferenceVector: {  
+- preferenceVector: {  
 	    spicy: int,  
 	    greasy: int,  
         },  
-    }  
+
+}  
 
 **method:**  
 - getSignOut(): Sign out user. “/api/sign-out”  
