@@ -581,6 +581,11 @@ getRestaurantDetail() diff(customized-avg 계산)
 
 ## Frontend Plan (difficulty: 0 ~ 5)  
 ![FRONTEND_PLAN](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/Frontend_plan.png)  
+제목|내용|설명|
+|------|---|---|
+|테스트1|테스트2|테스트3|
+|테스트1|테스트2|테스트3|
+|테스트1|테스트2|테스트3|
 
 ## Backend Service Plan  
 ![BACKEND_PLAN](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/Backend_plan.png)  
