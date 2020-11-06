@@ -579,13 +579,47 @@ getRestaurantDetail() diff(customized-avg 계산)
 
 # 5. Implementation Plan  
 
-## Frontend Plan (difficulty: 0 ~ 5)  
-![FRONTEND_PLAN](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/Frontend_plan.png)  
-제목|내용|설명|
-|------|---|---|
-|테스트1|테스트2|테스트3|
-|테스트1|테스트2|테스트3|
-|테스트1|테스트2|테스트3|
+## Frontend Plan (difficulty: 0 ~ 5)  \
+
+|Component|Difficulties|Time|Sprints|Asignee|
+|------|---|---|---|---|
+|SignIn|1|1|3|박재문|
+|SignUp|1|1|3|송우경|
+|CreateID||3|2|3|노종택|
+|CreatePreferenceVector|3|2|3|송우경|
+|SideBar|3|2|3|송우경|
+|MyInfoTab|4|3|2|최진우|
+|LocationTab|4|3|2|박재문|
+|PreferenceVectorTab|3|2|2|최진우|
+|FoodCategoryTab|2|1|2|노종택|
+|MainPage|2|1|2|노종택|
+|DetailPage|4|3|3|노종택|
+|OtherReviewList|2|1|2|최진우|
+|RestaurantSummaryList|1|1|3|송우경|
+|Keywords|3|3|3|박재문|
+|OtherReview|3|3|2|최진우|
+|MyReview|4|3|3|송우경|
+
+* Dependency
+- SignIn
+- SignUp 
+  -> CreateID  
+  -> CreatePreferenceVector
+- SideBar
+  -> MyInfoTab 
+    -> MyReivew  
+  -> LocationTab  
+  -> PreferenceVectorTab  
+  -> FoodCategoryTab
+- MainPage   
+  -> RestaurantSummaryList
+- DetailPage 
+  -> OtherReviewList 
+    -> OtherReview  
+  -> Keywords
+
+We planned to implement these things for each using mock and sum up them.
+We followed upper 'Component Relation' dependency
 
 ## Backend Service Plan  
 ![BACKEND_PLAN](https://github.com/magnolia93/swpp-project-files-wiki/blob/main/Backend_plan.png)  
