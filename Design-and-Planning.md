@@ -610,9 +610,8 @@ getRestaurantDetail() diff(customized-avg 계산)
   -> FoodCategoryTab
 - MainPage   
   -> RestaurantSummaryList
-- DetailPage 
-  -> OtherReviewList 
-    -> OtherReview  
+- DetailPage  
+  -> OtherReviewList -> OtherReview  
   -> Keywords
 
 We planned to implement these things for each using mock and sum up them.
