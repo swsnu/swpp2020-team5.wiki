@@ -71,7 +71,8 @@ of the restaurant
 
 5) Sidebar
 - After signing in, the Sidebar always resides on the left of the screen, until the user signes out and goes back to the 'Sign in page'
-- The sidebar controls the overall flow of the searching process by the following tabs  
+- The sidebar controls the overall flow of the searching process by the following tabs
+  
 5-1) My info tab
 - Always display a greeting message for the user, and the sign out(로그아웃) button
 - The remaining contents displayed by the 'My info tab' differs from the 'Main page' to  the 'Detail page'
@@ -89,11 +90,13 @@ of the restaurant
 - Initially, the tab shows user’s current location.
 - The user get candidate list searched by name.
 - User clicks one of the candidate list then user’s current location is changed to that location. 
+
 5-3) Food category(Filter) tab
 - Initially, the tab shows user’s current food category with selected and unselected foodType buttons. 
 - We can select multiples of food categories by clicking foodType buttons.
 - We can unselect foodType by one more clicking.
-- After selecting foodTypes, we can save food category filter by clicking confirm-button.
+- After selecting foodTypes, we can save food category filter by clicking confirm-button.  
+
 5-4) Preference vector tab
 - Initially, the tab shows user’s current preference vector.
 - The user can change the current preference vector by moving the gauge.
