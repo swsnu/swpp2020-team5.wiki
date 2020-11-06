@@ -181,14 +181,13 @@ of the restaurant
 - tabMode: <Type: str> tab navigation  
 
 **method:**
-- onClickSearchHandler(str:searchWord)): Pushes history to /main/:searchWord.  
+- onClickSearchButtonHandler(): Pushes history to /main/:state.searchWord.  
 - onClickTabButtonHandler(str: tabMode): Changes state.tabMode to tabMode. By tabMode, renders MyInfoTab, LocationTab, FoodCategoryTab or PreferenceVectorTab  
-- onClickPreferenceTabButtonHandler(): Navigates sidebar to preference tab.  
 - onClickLogoButtonHandler(): Resets state.searchWord and pushes history to main search page, e.g. /main/.  
 
 **subComponent:**
 - input(search-input): Gets search word from user and gives it to state.searchWord.  
-- button(search-button): Calls onClickSearchHandler(state.searchWord) when clicked.  
+- button(search-button): Calls onClickSearchButtonHandler() when clicked.  
 - button(my-info-tab-button): Calls onClickTabButtonHandler(‘myInfo’) when clicked.  
 - button(location-tab-button): Calls onClickTabButtonHandler(‘location’) when clicked.  
 - button(food-category-tab-button): Calls onClickTabButtonHandler(‘foodCategory’) when clicked.  
