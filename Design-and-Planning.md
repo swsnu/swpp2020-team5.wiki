@@ -71,7 +71,7 @@ of the restaurant
 
 5) Sidebar
 - After signing in, the Sidebar always resides on the left of the screen, until the user signes out and goes back to the 'Sign in page'
-- The sidebar controls the overall flow of the searching process by the following tabs
+- The sidebar controls the overall flow of the searching process by the following tabs  
 5-1) My info tab
 - Always display a greeting message for the user, and the sign out(로그아웃) button
 - The remaining contents displayed by the 'My info tab' differs from the 'Main page' to  the 'Detail page'
