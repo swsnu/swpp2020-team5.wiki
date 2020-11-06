@@ -602,12 +602,10 @@ getRestaurantDetail() diff(customized-avg 계산)
 
 * Dependency
 - SignIn
-- SignUp 
-  -> CreateID  
-  -> CreatePreferenceVector
+- SignUp  
+  -> CreateID -> CreatePreferenceVector
 - SideBar
-  -> MyInfoTab 
-    -> MyReivew  
+  -> MyInfoTab -> MyReivew  
   -> LocationTab  
   -> PreferenceVectorTab  
   -> FoodCategoryTab
