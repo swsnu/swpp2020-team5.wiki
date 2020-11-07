@@ -432,29 +432,31 @@ getRestaurantDetail() diff(customized-avg 계산)
 ### **•	MyReview**  
   
 **state:**  
-- content:<Type:str> My review’s content. This is initialized with props.content.  
+- content: <Type: str> My review’s content. This is initialized with props.content.  
+- rating: <Type: float> My review's rating. This is initialized with props.rating.
 - isEdit: <Type: bool> True if it is in editing state. Default is false.  
 
 **method:**  
 - onClickEditHandler(): change state.isEdit to True.  
-- onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date())  
+- onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date()) and changes state.isEdit to False.   
 - onClickDeleteHandler(): Calls props.onDeleteReview(props.reviewID).  
 - onClickCancelHandler(): Change state.isEdit to False.  
 
 **subComponent:**  
 - button(review-edit): Calls onClickEditHandler() when clicked. After, this becomes review-edit-done button.  
-- button(review-edit-done): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button. If state.content is blank, this button is disabled.  
+- button(review-edit-done): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button.  
 - button(review-delete): Calls onClickDeleteHandler() when clicked. This exists only if state.isEdit is false, else, this becomes review-cancel button.   
 - button(review-cancel): Calls onClickCancelHandler() when clicked. This exists only if state.isEdit is true, else, this becomes review-delete button.   
-- reactstar(rating-star): Shows the rating of the reviewer in star form.  
+- reactstar(rating-star): Shows and changes the rating of my review in star form.  
 - text(rating-text): Shows number of stars.  
-- text(create-time):Shows the create time of the review.  
+- text(modified-time):Shows the modified time of the review.  
 
 **props:**  
 - reviewID  
 - content  
-- createTime  
-- onPutReview(int: reviewID, str: content, Date: time): Calls putReview() with argumemts.  
+- rating
+- modifiedTime  
+- onPutReview(int: reviewID, str: content, Date: modifiedTime): Calls putReview() with argumemts.  
 - onDeleteReview(int: reviewID): Calls deleteReview() with argument.  
   
 ## Store  
