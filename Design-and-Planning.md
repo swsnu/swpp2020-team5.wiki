@@ -585,7 +585,7 @@ getRestaurantDetail() diff(customized-avg 계산)
 |------|---|---|---|---|
 |SignIn|1|1|3|박재문|
 |SignUp|1|1|3|송우경|
-|CreateID||3|2|3|노종택|
+|CreateID|3|2|3|노종택|
 |CreatePreferenceVector|3|2|3|송우경|
 |SideBar|3|2|3|송우경|
 |MyInfoTab|4|3|2|최진우|
@@ -595,7 +595,7 @@ getRestaurantDetail() diff(customized-avg 계산)
 |MainPage|2|1|2|노종택|
 |DetailPage|4|3|3|노종택|
 |OtherReviewList|2|1|2|최진우|
-|RestaurantSummaryList|1|1|3|송우경|
+|RestaurantSummary|1|1|3|송우경|
 |Keywords|3|3|3|박재문|
 |OtherReview|3|3|2|최진우|
 |MyReview|4|3|3|송우경|
@@ -609,7 +609,7 @@ getRestaurantDetail() diff(customized-avg 계산)
   -> PreferenceVectorTab  
   -> FoodCategoryTab
 - MainPage   
-  -> RestaurantSummaryList
+  -> RestaurantSummary
 - DetailPage  
   -> OtherReviewList -> OtherReview  
   -> Keywords
