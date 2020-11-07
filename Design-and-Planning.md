@@ -408,20 +408,20 @@ of the restaurant
 **state:**  
 
 **method:**  
-- onClickRestaurantHandler(int: restaurantID): Pushes history to the selected Restaurant’s detail page. e.g. /detail/:restaurantID/  
+- onClickRestaurantHandler(): Pushes history to the selected Restaurant’s detail page. e.g. /detail/:${props.restaurantID}/  
 
 **subComponent:**  
-- img(restaurant-image): Restaurant’s most popular menu. Calls  onClickRestaurantHandler(props.restaurantID) when clicked.   
+- img(restaurant-image): Restaurant’s most popular menu. Calls  onClickRestaurantHandler() when clicked.   
 - text(restaurant-name-text): Restaurant’s name. Calls onClickRestaurantHandler() when clicked.   
 - text(rating-text): Restaurant’s customized rating.  
 - text(food-category-text): Restaurant’s category.  
 
 **props:**  
-- name  
-- rating  
-- img  
-- foodCategory  
-- restaurantID  
+- str:name  
+- float:rating  
+- str:imgURL  
+- str:foodCategory  
+- int:restaurantID  
   
 userReducer  
 getRestaurantDetail() diff(customized-avg 계산)  
