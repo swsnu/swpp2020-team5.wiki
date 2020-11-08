@@ -1,4 +1,4 @@
-  Rev. 1.0 2020-10-31- initial version
+  Rev. 1.0 2020-10-31- initial version  
   Rev. 1.1 2020-11-08- add SignUp and Change the structure of components related to signing up.
 
 # 1. System architecture  
