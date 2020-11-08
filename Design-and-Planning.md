@@ -598,7 +598,7 @@ getRestaurantDetail() diff(customized-avg 계산)
 |MainPage|2|1|2|노종택|
 |DetailPage|4|3|3|노종택|
 |OtherReviewList|2|1|2|최진우|
-|RestaurantSummary|1|1|3|송우경|
+|RestaurantSummary|1|1|3|박재문|
 |Keywords|3|3|3|박재문|
 |OtherReview|3|3|2|최진우|
 |MyReview|4|3|3|송우경|
