@@ -1,4 +1,5 @@
   Rev. 1.0 2020-10-31- initial version
+  Rev. 1.1 2020-11-08- add SignUp and Change the structure of components related to signing up.
 
 # 1. System architecture  
   
@@ -291,11 +292,15 @@ of the restaurant
 ### **•	SignUp**  
   
 **state:**  
+- mode:<Type:str> (‘ID’ or ‘Preference’, default is ‘ID’)  
 
 **method:**  
+- onChangeStageHandler(dict:userInfo): Gets userInfo(username, password, email) from CreateID, hands in them to CreatePreferenceVector to sign up. Changes state.mode from ID to Preference also.  
 
 **subComponent:**  
 - CreateID(create-id)  
+- CreatePreferenceVector(create-preference-vector)  
+
 
 **props:**  
   
@@ -315,7 +320,7 @@ of the restaurant
 }  
   	
 **method:**  
-- onClickConfirmHandler(): Changes mode of state to CreatePreferenceVector to show CreatePreferencVector.  
+- onClickConfirmHandler(): Changes mode of state to CreatePreferenceVector to show CreatePreferencVector e.g. call props.onChangeStateHandler(state.userInfo).    
 
 **subComponent:**  
 - input(username-input): Changes username of state.userInfo.  
@@ -323,31 +328,27 @@ of the restaurant
 - input(password-input): Changes password of state.userInfo.  
 - input(verify-password-input): Changes verifyPassword of state.  
 - text(verfiy-password-sentence): If the verify-password-input’s value is not equal to username-input’s value, then this shows warning sentence(‘Password not verified.’). Else, password is verified.  
-- button(confirm-button): Calls onClickConfirmHandler() to change mode if input values are valid(every input is given(not blank) && password is verified). If input values are not valid, this button is disabled.   
-- CreatePreferenceVector: Initially this is disabled. If state.mode changes into ‘Preference’, all components except this are disabled and gets props(userInfo) and shows CreatePreferenceVector.  
+- button(confirm-button): Calls onClickConfirmHandler() to change mode if input values are valid(every input is given(not blank) && password is verified). If input values are not valid, this button is disabled.  
 
 **props:**  
+- onChangeStageHandler(dict: userInfo)  
+
   
 ### **•	CreatePreferenceVector**
   
 **state:**  
-- userInfo: {  
-			username:<Type: str>   
-			email:<Type:str>,   
-			password:<Type:str>,  
-			foodList:<Type:dict>  
-},  
+- foodList:<Type: list of bool>
   
 **method:**  
-- onClickFoodHandler(foodName(str)): Toggles value of selected food in the state.userInfo.foodList.  
-- onClickConfirmHandler: Calls onPostSignUp(state.userInfo) to sign up.  	
+- onClickFoodHandler(int:foodIndex): Toggles value of selected food in the state.foodList[foodIndex].
+- onClickConfirmHandler: Calls onPostSignUp(dict:userInfo) to sign up, userInfo is composed of props from CreateID and state.foodList. Push history to /sign-in/  	
 
 **subComponent:**  
-- img(food-image): Calls onClickFoodHandler(str:foodName) when clicked.  
+- img(food-image): Calls onClickFoodHandler(int:foodIndex) with each img's index when clicked.  
 - button(confirm-button): Calls onClickConfirmHandler to sign up.  
 
 **props:**  
-- userInfo: given from the CreateID page.  
+- username, email, password: given from the CreateID page. (exactly, via SignUp)  
 - onPostSignUp(dict:userInfo): Calls postSignUp(userInfo) to sign up.  
 
 ### **•	SignIn**  
@@ -433,30 +434,30 @@ getRestaurantDetail() diff(customized-avg 계산)
   
 **state:**  
 - content: <Type: str> My review’s content. This is initialized with props.content.  
-- rating: <Type: float> My review's rating. This is initialized with props.rating.
 - isEdit: <Type: bool> True if it is in editing state. Default is false.  
 
 **method:**  
 - onClickEditHandler(): change state.isEdit to True.  
-- onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date()) and changes state.isEdit to False.   
-- onClickDeleteHandler(): Calls props.onDeleteReview(props.reviewID).  
+- onClickEditDoneHandler(): Calls props.onPutReview(props.reviewID, state.content, new Date())  
+- onClickDeleteHandler(): Makes Window.Confirm() with message "Do you want to delete this comment? Your cutomized result can be changed." If confirmed, calls props.onDeleteReview(props.reviewID).  
 - onClickCancelHandler(): Change state.isEdit to False.  
 
 **subComponent:**  
-- button(review-edit): Calls onClickEditHandler() when clicked. After, this becomes review-edit-done button.  
-- button(review-edit-done): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button.  
-- button(review-delete): Calls onClickDeleteHandler() when clicked. This exists only if state.isEdit is false, else, this becomes review-cancel button.   
-- button(review-cancel): Calls onClickCancelHandler() when clicked. This exists only if state.isEdit is true, else, this becomes review-delete button.   
-- reactstar(rating-star): Shows and changes the rating of my review in star form.  
+- button(review-edit-button): Calls onClickEditHandler() when clicked. After, this becomes review-edit-done button.  
+- button(review-edit-done-button): Calls onClickEditDoneHandler() when clicked. After, this becomes review-edit button. If state.content is blank, this button is disabled.  
+- button(review-delete-button): Calls onClickDeleteHandler() when clicked. This exists only if state.isEdit is false, else, this becomes review-cancel button.   
+- button(review-cancel-button): Calls onClickCancelHandler() when clicked. This exists only if state.isEdit is true, else, this becomes review-delete button.   
+- reactstar(rating-star): Shows the rating of the reviewer in star form.  
 - text(rating-text): Shows number of stars.  
-- text(modified-time):Shows the modified time of the review.  
+- text(modified-time-text):Shows the create time of the review.  
+- text(content-text) Shows current review's content.
+- input(content-input) Shows current review's content when modified.
 
 **props:**  
 - reviewID  
 - content  
-- rating
-- modifiedTime  
-- onPutReview(int: reviewID, str: content, Date: modifiedTime): Calls putReview() with argumemts.  
+- createTime  
+- onPutReview(int: reviewID, {str: content, Date: time, float: rating}): Calls putReview() with argumemts.  
 - onDeleteReview(int: reviewID): Calls deleteReview() with argument.  
   
 ## Store  
