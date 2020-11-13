@@ -41,7 +41,7 @@
     Food categories
     Customized rating
     Customized rating rank
-    Notable dishes & Prices of those dishes
+    Preference factor
 of the restaurant
 - The listed restaurants are sorted by the Customized ratings
 - The number of entries called at once is limited (e.g. up to 10 entries at once) - the user may call more entries by clicking the more(더보기) button
